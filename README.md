@@ -6,7 +6,7 @@ Mario Party Toolkit is a PyQt5 desktop application for generating gameplay-modif
 
 - Coin, star, item, shop, minigame, handicap, and board-specific modifiers
 - N64 GameShark-style and GameCube/Wii Gecko-style code generation
-- Code injection interface for supported ROM and disc-image workflows
+- Code injection interface for Z64, ISO, WBFS, and RVZ ROMs
 - Light and dark themes using PyQt-Fluent-Widgets
 - Windows, macOS, and Linux application builds with PyInstaller
 
@@ -109,7 +109,7 @@ Run `./dist/MarioPartyToolkit` in Terminal and copy the complete traceback. Runn
 
 ### macOS injection dependencies
 
-The macOS injector uses an isolated temporary workspace and reports the exact helper that is missing. The repository currently ships the Windows helpers; N64/GameCube/Wii injection on macOS requires compatible Darwin builds of `GSInject`, `GeckoLoader`, and the disc-image tools. Code generation and ROM inspection work without those helpers. Do not copy the Windows `.exe` files into `dependencies/darwin`; they are not macOS executables.
+The injector uses an isolated temporary workspace and reports the exact helper that is missing. macOS helpers live in `dependencies/macOS`, and Windows helpers live in `dependencies/win32`. GameCube and Wii RVZ injection converts the image with Dolphin's `dolphin-tool`, injects the codes, and writes a modded RVZ. Install Dolphin, or place `dolphin-tool` in the platform dependencies folder. Code generation and ROM inspection work without those helpers. Do not copy the Windows `.exe` files into `dependencies/macOS`; they are not macOS executables.
 
 Before injecting, verify the selected N64 file is a big-endian `.z64` image. For Mario Party 1–3, generated code is checked against the game label and the PP64-supported base-ROM identity when the original base hash is still present. PP64-edited ROMs are treated as derivatives and should be tested in an emulator before sharing.
 

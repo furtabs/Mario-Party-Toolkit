@@ -54,7 +54,7 @@ def asksaveasfilename(parent=None, title="Save File", initialdir="", initialfile
     return filename
 
 def select_file(file_label):
-    filename = askopenfilename(filetypes=[("Z64 Files", "*.z64"), ("ISO Files", "*.iso"), ("WBFS Files", "*.wbfs"), ("All Files", "*.*")])
+    filename = askopenfilename(filetypes=[("Z64 Files", "*.z64"), ("ISO Files", "*.iso"), ("WBFS Files", "*.wbfs"), ("RVZ Files", "*.rvz"), ("All Files", "*.*")])
     file_label.configure(text=filename)
 
 def fetchResource(resource_path: Path) -> Path:
