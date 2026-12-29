@@ -22,4 +22,4 @@ def hotelMaxInvestEvent_mp8(hotelEntry):
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

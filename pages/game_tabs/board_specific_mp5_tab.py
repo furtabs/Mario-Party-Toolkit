@@ -32,11 +32,11 @@ class BoardSpecificMp5Tab(QWidget):
         layout.setSpacing(8)
         layout.setContentsMargins(16, 12, 16, 12)
 
-        title = SubtitleLabel("Board Specific Mods")
+        title = SubtitleLabel("Board Specific")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        desc = BodyLabel("Undersea Dream: Set the Seashell reward to a specific capsule.")
+        desc = BodyLabel("Set the Undersea Dream seashell reward.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 

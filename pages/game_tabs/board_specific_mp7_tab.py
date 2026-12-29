@@ -40,11 +40,11 @@ class BoardSpecificMp7Tab(QWidget):
         layout.setSpacing(8)
         layout.setContentsMargins(16, 12, 16, 12)
 
-        title = SubtitleLabel("Board Specific Mods")
+        title = SubtitleLabel("Board Specific")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        desc = BodyLabel("Modify board-specific features for Mario Party 7 boards.")
+        desc = BodyLabel("Set board-specific values for Mario Party 7.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 

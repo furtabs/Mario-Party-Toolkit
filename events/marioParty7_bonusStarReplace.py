@@ -69,4 +69,4 @@ def customBonusStarEvent_mp7(star1, star2, star3, star4, star5, star6, stars7):
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

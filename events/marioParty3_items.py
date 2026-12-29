@@ -45,4 +45,4 @@ def itemsEvent_mp3(mushroom, skeletonKey, poisonMushroom, reverseMushroom, golde
     pyperclip.copy(code)
 
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

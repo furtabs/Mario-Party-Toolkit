@@ -36,11 +36,11 @@ class ItemsMP8Tab(QWidget):
         layout.setSpacing(8)
         layout.setContentsMargins(16, 12, 16, 12)
 
-        title = SubtitleLabel("Candy Modifications")
+        title = SubtitleLabel("Candy Mods")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        desc = BodyLabel("Modify candy costs, shop odds, and drop odds. Leave a box blank to keep the board original:")
+        desc = BodyLabel("Set candy prices, shop odds, and drop odds. Leave a box blank to keep the original value.")
         desc.setAlignment(Qt.AlignCenter)
         desc.setWordWrap(True)
         layout.addWidget(desc)
@@ -62,10 +62,6 @@ class ItemsMP8Tab(QWidget):
         candy_card_layout = QVBoxLayout(candy_card)
         candy_card_layout.setContentsMargins(20, 16, 20, 16)
         candy_card_layout.setSpacing(16)
-
-        card_title = SubtitleLabel("Candy Modifications")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        candy_card_layout.addWidget(card_title)
 
         candy_grid = QVBoxLayout()
         candy_grid.setSpacing(12)

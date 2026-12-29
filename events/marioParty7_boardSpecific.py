@@ -20,7 +20,7 @@ def spinxEvent_mp7(spinx, spinx_list):
     code = code.strip()
     pyperclip.copy(code)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 def gliderEvent_mp7(spinx, spinx_list):
     spinxSlot = spinx.get()
@@ -31,7 +31,7 @@ def gliderEvent_mp7(spinx, spinx_list):
     code = code.strip()
     pyperclip.copy(code)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 def chompEvent_mp7(coin):
     if not coin.get():
@@ -42,7 +42,7 @@ def chompEvent_mp7(coin):
     generatedCode = (mpChompEventBlack).strip()
     pyperclip.copy(generatedCode)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 
 def redChompEvent_mp7(coin):
@@ -54,7 +54,7 @@ def redChompEvent_mp7(coin):
     generatedCode = (mpChompEventRed).strip()
     pyperclip.copy(generatedCode)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 def gliderCostEvent_mp7(coin):
     if not coin.get():
@@ -68,7 +68,7 @@ def gliderCostEvent_mp7(coin):
     generatedCode = (mpChompEventBlack).strip()
     pyperclip.copy(generatedCode)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 def windmillEvent_mp7(coin):
     if not coin.get():
@@ -79,4 +79,4 @@ def windmillEvent_mp7(coin):
     generatedCode = (mpChompEventRed).strip()
     pyperclip.copy(generatedCode)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

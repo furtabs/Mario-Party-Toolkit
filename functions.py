@@ -116,62 +116,73 @@ def is_file_less_than_100mb(file_path):
     # Check if the file size is less than 100 MB
     return file_size_mb < 100
 
-# PyQt5-compatible dialog function
-def createDialog(windowTitle, warn, info, buttonTxt=None):
-    """
-    Create a dialog box that works in both CTk and PyQt5 environments.
-    In PyQt5 with QFluentWidgets, this creates a beautiful InfoBar.
-    In PyQt5 without QFluentWidgets, this creates a QMessageBox.
-    In CTk, it creates the original CTk dialog.
-    """
-    # Get the main window to show the InfoBar
-    main_window = QApplication.instance().activeWindow()
+def _dialog_parent():
+    app = QApplication.instance() if PYQT5_AVAILABLE else None
+    if app is None:
+        return None
+    main_window = app.activeWindow()
     if main_window is None:
-        # Try to find any window
-        for widget in QApplication.instance().topLevelWidgets():
+        for widget in app.topLevelWidgets():
             if widget.isVisible():
-                main_window = widget
-                break
-    
-    if main_window:
-        # Create InfoBar with appropriate styling
+                return widget
+    return main_window
+
+
+def createDialog(windowTitle, warn, info, buttonTxt=None):
+    """Show a success, error, or info message."""
+    title_map = {
+        "Operation Sucessful": "Success",
+        "Operation Successful": "Success",
+        "Sucess": "Success",
+    }
+    windowTitle = title_map.get(windowTitle, windowTitle)
+    if isinstance(info, str):
+        info = info.replace("!.", ".").rstrip("!")
+
+    parent = _dialog_parent()
+
+    if QFLUENT_AVAILABLE and parent is not None:
         if warn == "success":
             info_bar = InfoBar.success(
                 title=windowTitle,
                 content=info,
-                orient=0,  # Horizontal
+                orient=0,
                 isClosable=True,
                 position=InfoBarPosition.TOP_RIGHT,
-                duration=3000,  # 3 seconds
-                parent=main_window
+                duration=3000,
+                parent=parent
             )
         elif warn == "error":
             info_bar = InfoBar.error(
                 title=windowTitle,
                 content=info,
-                orient=0,  # Horizontal
+                orient=0,
                 isClosable=True,
                 position=InfoBarPosition.TOP_RIGHT,
-                duration=4000,  # 4 seconds for errors
-                parent=main_window
+                duration=4000,
+                parent=parent
             )
         else:
             info_bar = InfoBar.info(
                 title=windowTitle,
                 content=info,
-                orient=0,  # Horizontal
+                orient=0,
                 isClosable=True,
                 position=InfoBarPosition.TOP_RIGHT,
-                duration=3000,  # 3 seconds
-                parent=main_window
+                duration=3000,
+                parent=parent
             )
-        
-        # Show the InfoBar
         info_bar.show()
-        print(f"DEBUG: QFluentWidgets InfoBar shown: {windowTitle} - {info}")
         return
-    else:
-        print("DEBUG: Could not find main window for InfoBar")
+
+    if PYQT5_AVAILABLE:
+        if warn == "error":
+            QMessageBox.critical(parent, windowTitle, info)
+        else:
+            QMessageBox.information(parent, windowTitle, info)
+        return
+
+    print(f"{windowTitle}: {info}")
     
 def pick_color():
     pick_color = AskColor()
@@ -179,7 +190,7 @@ def pick_color():
     # Save the color to a JSON file
     with open('settings.json', 'w') as json_file:
         json.dump({"color": color}, json_file)
-    createDialog("Operation Successful", "success", "Color preset saved to JSON.\nPlease restart your Toolkit.", None)
+    createDialog("Success", "success", "Color preset saved. Restart the toolkit to apply it.", None)
 
 def hex_to_rgb(hex_color):
     hex_color = hex_color.lstrip('#')
@@ -237,4 +248,4 @@ def pick_color_system():
     data['color'] = sysColor
     with open("settings.json", 'w') as json_file:
         json.dump(data, json_file)
-    createDialog("Operation Successful", "success", "Color preset reset to system.\nPlease restart your Toolkit.", None)
+    createDialog("Success", "success", "Color preset reset. Restart the toolkit to apply it.", None)

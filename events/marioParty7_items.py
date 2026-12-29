@@ -1726,4 +1726,4 @@ def itemsEvent_mp7(mushroomCapsuleShopOdds12 = "0", mushroomCapsuleShopOdds34 = 
     pyperclip.copy(generatedCode)
 
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

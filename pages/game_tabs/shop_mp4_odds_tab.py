@@ -50,13 +50,13 @@ class ShopOddsTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         # Title
-        title = SubtitleLabel("Item Shop Odds Modifications")
+        title = SubtitleLabel("Item Shop Odds")
         title.setAlignment(Qt.AlignCenter)
         self.apply_label_theme(title, "")
         layout.addWidget(title)
 
         # Description
-        desc = BodyLabel("Modify odds for items appearing in the shop at different game stages:")
+        desc = BodyLabel("Set shop odds for each game stage.")
         desc.setAlignment(Qt.AlignCenter)
         self.apply_label_theme(desc, "")
         layout.addWidget(desc)
@@ -82,10 +82,6 @@ class ShopOddsTab(QWidget):
         shop_card_layout.setContentsMargins(20, 16, 20, 16)
         shop_card_layout.setSpacing(16)
 
-        # Add title to the card
-        card_title = SubtitleLabel("Item Shop Odds")
-        self.apply_label_theme(card_title, "font-size: 16px; margin-bottom: 8px;")
-        shop_card_layout.addWidget(card_title)
 
         # Game version selection
         version_layout = QHBoxLayout()

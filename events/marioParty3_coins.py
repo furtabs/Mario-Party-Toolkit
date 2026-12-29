@@ -12,7 +12,7 @@ import pyperclip
 
 def coinsEvent_mp3(blueAmount, blueTick, redAmount, redTick, starAmount, booCoins, booStars, koopaBankAmount):
     if not blueAmount.get() and not redAmount.get() and not starAmount.get() and not koopaBankAmount.get() and not booStars.get() and not booCoins.get():
-        createDialog("Error", "error", "Please fill out atleast one box.", None)
+        createDialog("Error", "error", "Please fill out at least one box.", None)
         return
     # Extract blue space information
     blueSpaceAmountBaseThree = blueAmount.get()
@@ -73,4 +73,4 @@ def coinsEvent_mp3(blueAmount, blueTick, redAmount, redTick, starAmount, booCoin
 
     # Notify user about successful operation
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

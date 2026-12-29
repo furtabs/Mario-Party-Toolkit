@@ -182,7 +182,7 @@ class InjectorPage(QWidget):
         main_layout.addWidget(title)
         
         # Description
-        desc = BodyLabel("Inject generated codes into your Mario Party games")
+        desc = BodyLabel("Inject generated codes into a Mario Party game.")
         desc.setAlignment(Qt.AlignCenter)
         main_layout.addWidget(desc)
         
@@ -216,7 +216,7 @@ class InjectorPage(QWidget):
         codes_title = BodyLabel("Enter Codes")
         codes_layout.addWidget(codes_title)
         
-        codes_desc = BodyLabel("Paste your generated codes here (one per line)")
+        codes_desc = BodyLabel("Paste generated codes, one per line.")
         codes_layout.addWidget(codes_desc)
         
         self.codes_text_edit = TextEdit()

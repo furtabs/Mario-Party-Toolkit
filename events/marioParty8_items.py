@@ -37,5 +37,5 @@ def itemsEvent_mp8(candy_entries):
     generated_code = getCandyOddsEight(candies).strip()
     pyperclip.copy(generated_code)
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
     return generated_code

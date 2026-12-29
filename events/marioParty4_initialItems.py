@@ -28,4 +28,4 @@ def initialItemsEvent_mp4(initalItem41, initalItem42, initalItem43, items4):
     code = code.strip()
     pyperclip.copy(code)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

@@ -34,12 +34,12 @@ class ItemBagTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         # Title
-        title = SubtitleLabel("Item Bag Modifications")
+        title = SubtitleLabel("Item Bag")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
         # Description
-        desc = BodyLabel("Modify item bag functionality and capacity:")
+        desc = BodyLabel("Set item bag options.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 

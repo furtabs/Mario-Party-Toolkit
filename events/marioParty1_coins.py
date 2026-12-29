@@ -12,7 +12,7 @@ import pyperclip
 
 def coinsEvent_mp1(blueAmount, blueTick, redAmount, redTick, starAmount):
     if not blueAmount.text() and not redAmount.text() and not starAmount.text():
-        createDialog("Error", "error", "Please fill out atleast one box.", None)
+        createDialog("Error", "error", "Please fill out at least one box.", None)
         return
     
     # Extract blue space information
@@ -55,4 +55,4 @@ def coinsEvent_mp1(blueAmount, blueTick, redAmount, redTick, starAmount):
 
     # Notify user about successful operation
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

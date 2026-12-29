@@ -48,7 +48,7 @@ class BattleMinigameTab(QWidget):
         layout.addWidget(title)
 
         # Description
-        desc = BodyLabel("Replace default battle minigame coin bounties with custom amounts:")
+        desc = BodyLabel("Set coin rewards for battle minigames.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 
@@ -63,10 +63,6 @@ class BattleMinigameTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(16)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Battle Minigame Bounties")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

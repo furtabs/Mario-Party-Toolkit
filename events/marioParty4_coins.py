@@ -43,4 +43,4 @@ def coinsEvent_mp4(blueEntry, redEntry, mgEntry, starEntry, megaEntry, booStarEn
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

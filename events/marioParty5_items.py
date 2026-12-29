@@ -889,7 +889,7 @@ def itemsEvent_mp5(bombCapsulePrice5 = "0", bombCapsuleWeight5 = "0", koopaBankC
     pyperclip.copy(generatedCode)
 
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
 
 def savePresetItems5(bombCapsulePrice5, bombCapsuleWeight5, koopaBankCapsulePrice5, koopaBankCapsuleWeight5, bulletBillCapsulePrice5, bulletBillCapsuleWeight5, hammerBroCapsulePrice5, hammerBroCapsuleWeight5, coinBlockCapsulePrice5, coinBlockCapsuleWeight5, duelCapsulePrice5, duelCapsuleWeight5, mushroomCapsulePrice5, mushroomCapsuleWeight5, goldenMushroomCapsulePrice5, goldenMushroomCapsuleWeight5, cursedMushroomCapsulePrice5, cursedMushroomCapsuleWeight5, flutterCapsulePrice5, flutterCapsuleWeight5, spinyCapsulePrice5, spinyCapsuleWeight5, goombaCapsuleWeight5, goombaCapsulePrice5, plantCapsulePrice5, plantCapsuleWeight5, kleptoCapsuleWeight5, kleptoCapsulePrice5, kamekCapsuleWeight5, kamekCapsulePrice5, magiKoopaCapsuleWeight5, magiKoopaCapsulePrice5, blizzardCapsuleWeight5, blizzardCapsulePrice5, podobooCapsulePrice5, podobooCapsuleWeight5, paraTroopaCapsuleWeight5, paraTroopaCapsulePrice5, ukikiCapsulePrice5, ukikiCapsuleWeight5, tweesterCapsulePrice5, tweesterCapsuleWeight5, lakituCapsulePrice5, lakituCapsuleWeight5, warpPipeCapsulePrice5, warpPipeCapsuleWeight5, miracleCapsulePrice5, miracleCapsuleWeight5, boneCapsulePrice5, boneCapsuleWeight5, chanceCapsulePrice5, chanceCapsuleWeight5, chainChompCapsulePrice5, chainChompCapsuleWeight5, bowserCapsulePrice5, bowserCapsuleWeight5, dkCapsulePrice5, dkCapsuleWeight5):
     if not duelCapsulePrice5.get() or not duelCapsuleWeight5.get() or not warpPipeCapsulePrice5.get() or not warpPipeCapsuleWeight5.get() or not mushroomCapsulePrice5.get() or not mushroomCapsuleWeight5.get() or not goldenMushroomCapsulePrice5.get() or not goldenMushroomCapsuleWeight5.get() or not cursedMushroomCapsulePrice5.get() or not cursedMushroomCapsuleWeight5.get() or not kleptoCapsulePrice5.get() or not kleptoCapsuleWeight5.get() or not warpPipeCapsulePrice5.get() or not warpPipeCapsuleWeight5.get() or not flutterCapsulePrice5.get() or not flutterCapsuleWeight5.get() or not cursedMushroomCapsulePrice5.get() or not cursedMushroomCapsuleWeight5.get() or not spinyCapsulePrice5.get() or not spinyCapsuleWeight5.get() or not goombaCapsuleWeight5.get() or not goombaCapsulePrice5.get() or not plantCapsulePrice5.get() or not plantCapsuleWeight5.get() or not kleptoCapsuleWeight5.get() or not kleptoCapsulePrice5.get() or not kamekCapsuleWeight5.get() or not kamekCapsulePrice5.get() or not magiKoopaCapsuleWeight5.get() or not magiKoopaCapsulePrice5.get() or not blizzardCapsuleWeight5.get() or not blizzardCapsulePrice5.get() or not podobooCapsulePrice5.get() or not podobooCapsuleWeight5.get() or not paraTroopaCapsuleWeight5.get() or not paraTroopaCapsulePrice5.get() or not magiKoopaCapsulePrice5.get() or not magiKoopaCapsuleWeight5.get() or not ukikiCapsulePrice5.get() or not ukikiCapsuleWeight5.get() or not tweesterCapsulePrice5.get() or not tweesterCapsuleWeight5.get() or not lakituCapsulePrice5.get() or not lakituCapsuleWeight5.get() or not warpPipeCapsulePrice5.get() or not warpPipeCapsuleWeight5.get() or not miracleCapsulePrice5.get() or not miracleCapsuleWeight5.get() or not boneCapsulePrice5.get() or not boneCapsuleWeight5.get() or not chanceCapsulePrice5.get() or not chanceCapsuleWeight5.get() or not chainChompCapsulePrice5.get() or not chainChompCapsuleWeight5.get() or not bowserCapsulePrice5.get() or not bowserCapsuleWeight5.get() or not dkCapsulePrice5.get() or not dkCapsuleWeight5.get():
@@ -994,7 +994,7 @@ def savePresetItems5(bombCapsulePrice5, bombCapsuleWeight5, koopaBankCapsulePric
             for price, weight in zip(prices5, weights5):
                 writer.writerow([price, weight])
         print("MPT file saved successfully!")
-        createDialog("Operation Sucessful", "success", "Presets file saved successfully!.", None)
+        createDialog("Success", "success", "Preset saved.", None)
 
 def loadPresetItems5(bombCapsulePrice5, bombCapsuleWeight5, koopaBankCapsulePrice5, koopaBankCapsuleWeight5, bulletBillCapsulePrice5, bulletBillCapsuleWeight5, hammerBroCapsulePrice5, hammerBroCapsuleWeight5, coinBlockCapsulePrice5, coinBlockCapsuleWeight5, duelCapsulePrice5, duelCapsuleWeight5, mushroomCapsulePrice5, mushroomCapsuleWeight5, goldenMushroomCapsulePrice5, goldenMushroomCapsuleWeight5, cursedMushroomCapsulePrice5, cursedMushroomCapsuleWeight5, flutterCapsulePrice5, flutterCapsuleWeight5, spinyCapsulePrice5, spinyCapsuleWeight5, goombaCapsuleWeight5, goombaCapsulePrice5, plantCapsulePrice5, plantCapsuleWeight5, kleptoCapsuleWeight5, kleptoCapsulePrice5, kamekCapsuleWeight5, kamekCapsulePrice5, magiKoopaCapsuleWeight5, magiKoopaCapsulePrice5, blizzardCapsuleWeight5, blizzardCapsulePrice5, podobooCapsulePrice5, podobooCapsuleWeight5, paraTroopaCapsuleWeight5, paraTroopaCapsulePrice5, ukikiCapsulePrice5, ukikiCapsuleWeight5, tweesterCapsulePrice5, tweesterCapsuleWeight5, lakituCapsulePrice5, lakituCapsuleWeight5, warpPipeCapsulePrice5, warpPipeCapsuleWeight5, miracleCapsulePrice5, miracleCapsuleWeight5, boneCapsulePrice5, boneCapsuleWeight5, chanceCapsulePrice5, chanceCapsuleWeight5, chainChompCapsulePrice5, chainChompCapsuleWeight5, bowserCapsulePrice5, bowserCapsuleWeight5, dkCapsulePrice5, dkCapsuleWeight5):
     file_path = askopenfilename(defaultextension=".mpt", filetypes=[("MPT files", "*.mpt")])
@@ -1020,7 +1020,7 @@ def loadPresetItems5(bombCapsulePrice5, bombCapsuleWeight5, koopaBankCapsulePric
                 widget.delete(0, 'end')
                 widget.insert(0, int(weights5In[index]))
         print("MPT file laoded successfully!")
-        createDialog("Operation Sucessful", "success", "Presets file saved successfully!.", None)
+        createDialog("Success", "success", "Preset saved.", None)
 
 def fillViaCode5(top, codeText, bombCapsulePrice5, bombCapsuleWeight5, koopaBankCapsulePrice5, koopaBankCapsuleWeight5, bulletBillCapsulePrice5, bulletBillCapsuleWeight5, hammerBroCapsulePrice5, hammerBroCapsuleWeight5, coinBlockCapsulePrice5, coinBlockCapsuleWeight5, duelCapsulePrice5, duelCapsuleWeight5, mushroomCapsulePrice5, mushroomCapsuleWeight5, goldenMushroomCapsulePrice5, goldenMushroomCapsuleWeight5, cursedMushroomCapsulePrice5, cursedMushroomCapsuleWeight5, flutterCapsulePrice5, flutterCapsuleWeight5, spinyCapsulePrice5, spinyCapsuleWeight5, goombaCapsuleWeight5, goombaCapsulePrice5, plantCapsulePrice5, plantCapsuleWeight5, kleptoCapsuleWeight5, kleptoCapsulePrice5, kamekCapsuleWeight5, kamekCapsulePrice5, magiKoopaCapsuleWeight5, magiKoopaCapsulePrice5, blizzardCapsuleWeight5, blizzardCapsulePrice5, podobooCapsulePrice5, podobooCapsuleWeight5, paraTroopaCapsuleWeight5, paraTroopaCapsulePrice5, ukikiCapsulePrice5, ukikiCapsuleWeight5, tweesterCapsulePrice5, tweesterCapsuleWeight5, lakituCapsulePrice5, lakituCapsuleWeight5, warpPipeCapsulePrice5, warpPipeCapsuleWeight5, miracleCapsulePrice5, miracleCapsuleWeight5, boneCapsulePrice5, boneCapsuleWeight5, chanceCapsulePrice5, chanceCapsuleWeight5, chainChompCapsulePrice5, chainChompCapsuleWeight5, bowserCapsulePrice5, bowserCapsuleWeight5, dkCapsulePrice5, dkCapsuleWeight5):
     code5 = []
@@ -1059,7 +1059,7 @@ def fillViaCode5(top, codeText, bombCapsulePrice5, bombCapsuleWeight5, koopaBank
                     code_single5.append(current_line5)
                     current_line5 = ""
     except IndexError:
-        createDialog("Error", "error", "Invalid Code", None)
+        createDialog("Error", "error", "Invalid code.", None)
         return
     
     del code_single5[0:8]
@@ -1152,4 +1152,4 @@ def fillViaCode5(top, codeText, bombCapsulePrice5, bombCapsuleWeight5, koopaBank
     
     top.destroy()
 
-    createDialog("Operation Sucessful", "success", "Code loaded successfully!.", None)
+    createDialog("Success", "success", "Code loaded.", None)

@@ -42,12 +42,12 @@ class InitialItemsTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         # Title
-        title = SubtitleLabel("Starting Item Modifications")
+        title = SubtitleLabel("Initial Items")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
         # Description
-        desc = BodyLabel("Choose which items players start with at the beginning of the game:")
+        desc = BodyLabel("Choose the items players start with.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 
@@ -62,10 +62,6 @@ class InitialItemsTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(16)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Initial Items")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

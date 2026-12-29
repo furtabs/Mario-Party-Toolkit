@@ -35,4 +35,4 @@ def itemReplace_mp2(spaceRep411, spaceRep412, spaces4):
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

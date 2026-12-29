@@ -66,4 +66,4 @@ def itemsEvent_mp1(plus, minus, speed, slow, warp, stock):
     pyperclip.copy(code)
 
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

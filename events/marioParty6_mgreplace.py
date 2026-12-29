@@ -23,4 +23,4 @@ def mgReplaceEvent_mp6(minigame1Name, minigame2Name, minigames_list):
     code = code.strip()
     pyperclip.copy(code)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

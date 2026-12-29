@@ -44,12 +44,12 @@ class HandicapTab(QWidget):
         layout.setContentsMargins(16, 8, 16, 8)  # Reduced top/bottom margins
         
         # Title with reduced margin
-        title = SubtitleLabel("Player Star Handicaps")
+        title = SubtitleLabel("Star Handicaps")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
         
         # Description with reduced margin
-        desc = BodyLabel("Set starting star counts for each player:")
+        desc = BodyLabel("Set each player's starting stars.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
         
@@ -64,10 +64,6 @@ class HandicapTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(12)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Player Starting Stars")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

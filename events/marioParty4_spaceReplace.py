@@ -48,4 +48,4 @@ def spaceReplaceEvent_mp4(spaceRep411, spaceRep412, spaceRep421, spaceRep422, sp
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

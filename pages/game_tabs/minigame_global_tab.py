@@ -48,7 +48,7 @@ class MinigameTab(QWidget):
         layout.addWidget(title)
         
         # Description
-        desc = BodyLabel("Replace specific minigames with custom selections:")
+        desc = BodyLabel("Replace minigames with a chosen minigame.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
         
@@ -63,10 +63,6 @@ class MinigameTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(16)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Minigame Replacement")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

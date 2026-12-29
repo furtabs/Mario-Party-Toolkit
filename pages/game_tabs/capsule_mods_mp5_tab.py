@@ -43,11 +43,11 @@ class CapsuleModsMp5Tab(QWidget):
         layout.setSpacing(8)
         layout.setContentsMargins(16, 12, 16, 12)
 
-        title = SubtitleLabel("Capsule Modifications")
+        title = SubtitleLabel("Capsule Mods")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        desc = BodyLabel("Modify capsule prices and distribution weights:")
+        desc = BodyLabel("Set capsule prices and distribution weights.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 
@@ -71,11 +71,6 @@ class CapsuleModsMp5Tab(QWidget):
         capsule_card_layout = QVBoxLayout(capsule_card)
         capsule_card_layout.setContentsMargins(20, 16, 20, 16)
         capsule_card_layout.setSpacing(16)
-
-        # Add title to the card
-        card_title = SubtitleLabel("Capsule Modifications")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        capsule_card_layout.addWidget(card_title)
 
         # Mode selection with radio buttons (like Item Shop Odds)
         mode_layout = QHBoxLayout()

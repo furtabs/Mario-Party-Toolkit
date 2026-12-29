@@ -30,12 +30,12 @@ class BlockWeightsTab(QWidget):
         layout.setContentsMargins(16, 8, 16, 8)  # Reduced top/bottom margins
         
         # Title with reduced margin
-        title = SubtitleLabel("Dice Block Weight Modifications")
+        title = SubtitleLabel("Dice Block Weights")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
         
         # Description with reduced margin
-        desc = BodyLabel("Modify the weights for different dice block types:")
+        desc = BodyLabel("Set weights for each dice block.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
         
@@ -50,10 +50,6 @@ class BlockWeightsTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(12)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Dice Block Weights")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

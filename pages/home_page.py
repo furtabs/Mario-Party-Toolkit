@@ -29,11 +29,11 @@ class HomePage(QWidget):
         self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         
         # Welcome title
-        title = SubtitleLabel("Welcome to the Mario Party Toolkit", self)
+        title = SubtitleLabel("Mario Party Toolkit", self)
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
         
         # Version info
-        version_label = BodyLabel(f"You are running version: {versionString}", self)
+        version_label = BodyLabel(f"Version {versionString}", self)
         version_label.setAlignment(Qt.AlignCenter)
         layout.addWidget(version_label)

@@ -12,7 +12,7 @@ import pyperclip
 
 def battleCoins_mp6(p1, p2, p3, p4, p5):
     if not p1.get() and not p2.get() and not p3.get() and not p4.get() and not p5.get():
-        createDialog("Error", "error", "Please fill out atleast one box.", None)
+        createDialog("Error", "error", "Please fill out at least one box.", None)
         return
     
     p1Handicap = hex(int(p1.get()))[2:].zfill(4).upper() if p1.get() else "0005"
@@ -38,4 +38,4 @@ def battleCoins_mp6(p1, p2, p3, p4, p5):
 
     # Notify user about successful operation
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

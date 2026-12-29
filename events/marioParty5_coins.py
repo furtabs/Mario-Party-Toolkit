@@ -45,4 +45,4 @@ def coinsEvent_mp5(blueEntry, redEntry, mgEntry, starEntry, wigglerEntry, chompS
     pyperclip.copy(generatedCode)
 
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Successful", "success", "Generated codes copied to clipboard!", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

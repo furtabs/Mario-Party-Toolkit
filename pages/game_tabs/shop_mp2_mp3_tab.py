@@ -42,12 +42,12 @@ class ItemsTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
         
         # Title
-        title = SubtitleLabel("Item Price Modifications")
+        title = SubtitleLabel("Item Prices")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
         
         # Description
-        desc = BodyLabel("Modify the prices for different items:")
+        desc = BodyLabel("Set item prices.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
         
@@ -76,10 +76,6 @@ class ItemsTab(QWidget):
         container_layout.setContentsMargins(20, 16, 20, 16)
         container_layout.setSpacing(16)
         
-        # Add title
-        card_title = SubtitleLabel("Item Prices")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        container_layout.addWidget(card_title)
         
         # Create item entries based on game
         self.create_item_entries(container_layout)

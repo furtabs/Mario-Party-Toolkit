@@ -47,7 +47,7 @@ class SpaceReplacementTab(QWidget):
         layout.addWidget(title)
 
         # Description
-        desc = BodyLabel("Replace one space type with another on the game board:")
+        desc = BodyLabel("Replace one board space type with another.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
 
@@ -62,10 +62,6 @@ class SpaceReplacementTab(QWidget):
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(16)
         
-        # Add title to the card
-        card_title = SubtitleLabel("Space Replacement")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

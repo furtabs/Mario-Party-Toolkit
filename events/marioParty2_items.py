@@ -92,4 +92,4 @@ def itemsEvent_mp2(mushroom2, skeletonKey2, plunderChest2, duelingGlove2, warpBl
     pyperclip.copy(code)
 
     print("Generated code copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

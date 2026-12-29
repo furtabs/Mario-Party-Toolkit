@@ -48,12 +48,12 @@ class CoinsTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
         
         # Title
-        title = SubtitleLabel("Coin Modifications")
+        title = SubtitleLabel("Coin Mods")
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
         
         # Description
-        desc = BodyLabel("Modify coin values for different space types:")
+        desc = BodyLabel("Set coin values for each space type.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
         
@@ -67,11 +67,6 @@ class CoinsTab(QWidget):
         card_layout = QVBoxLayout()
         card_layout.setContentsMargins(20, 16, 20, 16)
         card_layout.setSpacing(16)
-        
-        # Add title to the card
-        card_title = SubtitleLabel("Coin Modifications")
-        card_title.setStyleSheet("font-size: 16px; font-weight: 600; margin-bottom: 8px;")
-        card_layout.addWidget(card_title)
         
         card.setLayout(card_layout)
         

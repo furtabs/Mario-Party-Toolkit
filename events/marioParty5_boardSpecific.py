@@ -20,4 +20,4 @@ def underseaEvent_mp5(item, item_list):
     code = code.strip()
     pyperclip.copy(code)
     print("Generated codes copied to the clipboard.")
-    createDialog("Operation Sucessful", "success", "Generated codes copied to clipboard!.", None)
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)
