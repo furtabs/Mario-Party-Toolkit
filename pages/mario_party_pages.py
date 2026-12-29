@@ -10,9 +10,58 @@
 # Creates game-specific pages with modification tabs
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy
-from PyQt5.QtCore import Qt
-from qfluentwidgets import BodyLabel
+from PyQt5.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy, QTabBar
+from PyQt5.QtCore import Qt, QEvent, QTimer
+from PyQt5.QtGui import QFont, QFontMetrics
+from qfluentwidgets import BodyLabel, isDarkTheme, themeColor
+
+
+class GameTabBar(QTabBar):
+    """Tab bar that sizes each tab to its full label."""
+
+    TAB_FONT_PX = 14
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self._applying_font = False
+        self.applyTabFont()
+
+    def applyTabFont(self):
+        if self._applying_font:
+            return
+        font = QFont(self.font())
+        if font.pixelSize() == self.TAB_FONT_PX and font.weight() == QFont.Medium:
+            return
+        self._applying_font = True
+        font.setPixelSize(self.TAB_FONT_PX)
+        font.setWeight(QFont.Medium)
+        self.setFont(font)
+        self._applying_font = False
+        self.updateGeometry()
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.applyTabFont()
+        QTimer.singleShot(0, self.applyTabFont)
+
+    def changeEvent(self, event):
+        super().changeEvent(event)
+        if event.type() in (QEvent.FontChange, QEvent.StyleChange, QEvent.Polish):
+            QTimer.singleShot(0, self.applyTabFont)
+
+    def tabSizeHint(self, index):
+        hint = super().tabSizeHint(index)
+        font = QFont(self.font())
+        font.setPixelSize(self.TAB_FONT_PX)
+        font.setWeight(QFont.Medium)
+        metrics = QFontMetrics(font)
+        text_width = metrics.horizontalAdvance(self.tabText(index))
+        hint.setWidth(max(hint.width(), text_width + 40))
+        hint.setHeight(max(hint.height(), 36))
+        return hint
+
+    def minimumTabSizeHint(self, index):
+        return self.tabSizeHint(index)
 
 from pages.game_tabs.coins_global_tab import CoinsTab
 from pages.game_tabs.block_weights_mp1_tab import BlockWeightsTab
@@ -53,6 +102,7 @@ class MarioPartyPages:
         
         # Store references to all tabs for theme updates
         self.all_tabs = []
+        self.tab_widgets = []
 
     def create_game_page(self, game_id, game_name):
         """Create a page for a specific Mario Party game"""
@@ -67,10 +117,9 @@ class MarioPartyPages:
         
         # Create tab widget with modern styling
         tab_widget = QTabWidget()
+        tab_widget.setTabBar(GameTabBar(tab_widget))
         tab_widget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
-        
-        # Style the tab widget with consistent gray theme
-        tab_widget.setStyleSheet(self.get_tab_stylesheet())
+        tab_widget.setDocumentMode(True)
         layout.addWidget(tab_widget)
         
         # Create tabs based on game
@@ -83,83 +132,95 @@ class MarioPartyPages:
             placeholder_layout.setAlignment(Qt.AlignCenter)
             placeholder_layout.addWidget(BodyLabel(f"{game_name} - Coming Soon", placeholder_tab))
             tab_widget.addTab(placeholder_tab, "Coming Soon")
+
+        self.apply_tab_style(tab_widget)
+        self.tab_widgets.append(tab_widget)
         
         return page
 
     def get_tab_stylesheet(self):
         """Get the stylesheet for tab widgets"""
-        return """
-            QTabWidget::pane {
+        accent = themeColor().name()
+        if isDarkTheme():
+            text = "rgba(255, 255, 255, 0.78)"
+            hover_text = "#FFFFFF"
+            hover_bg = "rgba(255, 255, 255, 0.08)"
+            selected_text = "#FFFFFF"
+            divider = "rgba(255, 255, 255, 0.10)"
+            scroller_bg = "rgba(255, 255, 255, 0.08)"
+            scroller_hover = "rgba(255, 255, 255, 0.14)"
+        else:
+            text = "rgba(0, 0, 0, 0.62)"
+            hover_text = "rgba(0, 0, 0, 0.88)"
+            hover_bg = "rgba(0, 0, 0, 0.06)"
+            selected_text = "#111111"
+            divider = "rgba(0, 0, 0, 0.10)"
+            scroller_bg = "rgba(0, 0, 0, 0.06)"
+            scroller_hover = "rgba(0, 0, 0, 0.12)"
+
+        return f"""
+            QTabWidget::pane {{
                 border: none;
                 background: transparent;
                 margin: 0;
-                padding: 0;
-            }
-            QTabWidget::tab-bar {
+                padding: 8px 0 0 0;
+            }}
+            QTabWidget::tab-bar {{
                 alignment: left;
+            }}
+            QTabBar {{
                 background: transparent;
                 border: none;
-                margin: 0;
-                padding: 0;
-            }
-            QTabBar::tab {
-                background: palette(button);
-                color: palette(text);
+                border-bottom: 1px solid {divider};
+            }}
+            QTabBar::tab {{
+                background: transparent;
+                color: {text};
                 border: none;
-                border-radius: 8px 8px 0 0;
-                padding: 16px 24px;
-                margin-right: 2px;
-                font-size: 14px;
-                font-weight: 500;
-                min-width: 140px;
-                min-height: 24px;
                 border-bottom: 2px solid transparent;
-            }
-            QTabBar::tab:selected {
-                background: palette(light);
-                color: palette(text);
-                border-bottom: 2px solid palette(mid);
-            }
-            QTabBar::tab:hover:!selected {
-                background: palette(mid);
-                color: palette(text);
-            }
+                border-radius: 0;
+                padding: 8px 16px 10px 16px;
+                margin: 0 4px 0 0;
+                min-height: 24px;
+            }}
+            QTabBar::tab:selected {{
+                color: {selected_text};
+                background: transparent;
+                border-bottom: 2px solid {accent};
+            }}
+            QTabBar::tab:hover:!selected {{
+                color: {hover_text};
+                background: {hover_bg};
+                border-top-left-radius: 6px;
+                border-top-right-radius: 6px;
+            }}
+            QTabBar::scroller {{
+                width: 28px;
+            }}
+            QTabBar QToolButton {{
+                background: {scroller_bg};
+                border: none;
+                border-radius: 4px;
+                margin: 4px 2px;
+            }}
+            QTabBar QToolButton:hover {{
+                background: {scroller_hover};
+            }}
         """
 
     def apply_tab_style(self, tab_widget):
-        tab_widget.setStyleSheet("""
-            QTabBar::tab {
-                min-width: 10px;
-                max-width: 300px;
-                padding: 4px 16px;
-                margin-right: 1px;
-                border-radius: 6px;
-            }
-            QTabBar::tab:selected {
-                background: #4A90E2;
-                color: white;
-            }
-            QTabBar::tab:!selected {
-                background: #232323;
-                color: #E0E0E0;
-            }
-            QTabWidget::pane {
-                border: none;
-            }
-        """)
-        tab_widget.tabBar().setMovable(True)
-        tab_widget.tabBar().setUsesScrollButtons(True)
-        # Dynamically size tabs to fit text
-        from PyQt5.QtGui import QFontMetrics
-        font_metrics = QFontMetrics(tab_widget.tabBar().font())
-        for i in range(tab_widget.count()):
-            text = tab_widget.tabText(i)
-            width = font_metrics.width(text)
-            tab_widget.tabBar().setTabMinimumWidth(i, width)
-            tab_widget.tabBar().setTabMaximumWidth(i, width)
+        tab_bar = tab_widget.tabBar()
+        tab_widget.setStyleSheet(self.get_tab_stylesheet())
+        if hasattr(tab_bar, 'applyTabFont'):
+            tab_bar.applyTabFont()
+        tab_bar.setMovable(False)
+        tab_bar.setUsesScrollButtons(True)
+        tab_bar.setExpanding(False)
+        tab_bar.setDrawBase(False)
+        tab_bar.setElideMode(Qt.ElideNone)
+        tab_bar.setFocusPolicy(Qt.NoFocus)
 
     def create_mp1_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 1"""
         # Coins Mods tab - MP1 only has 3 basic coin fields
         coins_global_tab = CoinsTab("marioParty1", "basic")
@@ -183,12 +244,13 @@ class MarioPartyPages:
     
     def update_all_tabs_theme(self):
         """Update theme for all tabs when theme changes"""
+        for tab_widget in self.tab_widgets:
+            self.apply_tab_style(tab_widget)
         for tab in self.all_tabs:
             if hasattr(tab, 'themeChanged'):
                 tab.themeChanged()
 
     def create_mp2_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 2 - Similar to MP1 but with Koopa Bank"""
         # Coins Mods tab - MP2 has basic coins + Koopa Bank
         coins_global_tab = CoinsTab("marioParty2", "basic")
@@ -221,7 +283,6 @@ class MarioPartyPages:
         self.all_tabs.append(bonus_star_global_tab)
 
     def create_mp3_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 3 - Advanced coin structure with Boo options"""
         # Coins Mods tab - MP3 has basic coins + Koopa Bank + Boo Coins/Stars
         coins_global_tab = CoinsTab("marioParty3", "basic")
@@ -249,7 +310,6 @@ class MarioPartyPages:
         self.all_tabs.append(handicap_global_tab)
 
     def create_mp4_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 4 - Complete feature set with complex item logic"""
         # Coins Mods tab - MP4 has many coin fields (11 total)
         coins_global_tab = CoinsTab("marioParty4", "advanced")
@@ -297,7 +357,6 @@ class MarioPartyPages:
         self.all_tabs.append(handicap_global_tab)
 
     def create_mp5_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 5 - Advanced coin structure"""
         # Coins Mods tab - MP5 has advanced coin fields
         coins_global_tab = CoinsTab("marioParty5", "advanced")
@@ -335,7 +394,6 @@ class MarioPartyPages:
         self.all_tabs.append(handicap_global_tab)
 
     def create_mp6_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 6 - Advanced coin structure with Pink Boo"""
         # Coins Mods tab - MP6 has advanced coin fields + Pink Boo options
         coins_global_tab = CoinsTab("marioParty6", "advanced")
@@ -371,7 +429,6 @@ class MarioPartyPages:
         tab_widget.addTab(bonus_star_tab, "Bonus Star Replacement")
 
     def create_mp7_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 7 - Advanced coin structure with Last 5 option"""
         # Coins Mods tab - MP7 has advanced coin fields + Last 5 star cost option
         coins_global_tab = CoinsTab("marioParty7", "advanced")
@@ -419,7 +476,6 @@ class MarioPartyPages:
         self.all_tabs.append(board_specific_tab)
 
     def create_mp8_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 8 - Basic coin structure with special features"""
         # Coins Mods tab - MP8 has basic coin fields + special features (Bitsize, Bowlo, Vampire)
         coins_global_tab = CoinsTab("marioParty8", "basic")
@@ -452,7 +508,6 @@ class MarioPartyPages:
         self.all_tabs.append(battle_tab)
 
     def create_mp9_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party 9"""
 
         # Minigame Replacement tab
@@ -460,7 +515,6 @@ class MarioPartyPages:
         tab_widget.addTab(mg_tab, "Minigame Replacement")
 
     def create_mpds_tabs(self, tab_widget):
-        self.apply_tab_style(tab_widget)
         """Create tabs for Mario Party DS"""
 
         # Minigame Replacement tab
