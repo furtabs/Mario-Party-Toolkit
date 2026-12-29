@@ -32,6 +32,7 @@ from pages.game_tabs.board_specific_mp5_tab import BoardSpecificMp5Tab
 from pages.game_tabs.board_specific_mp7_tab import BoardSpecificMp7Tab
 from pages.game_tabs.board_specific_mp8_tab import BoardSpecificMp8Tab
 from pages.game_tabs.items_mp7_tab import ItemsMP7Tab
+from pages.game_tabs.items_mp8_tab import ItemsMP8Tab
 from pages.game_tabs.battle_minigame_global_tab import BattleMinigameTab
 from pages.game_tabs.items_mp6_tab import ItemsMP6Tab
 
@@ -429,6 +430,11 @@ class MarioPartyPages:
         mg_tab = MinigameTab("marioParty8")
         tab_widget.addTab(mg_tab, "Minigame Replacement")
         self.all_tabs.append(mg_tab)
+
+        # Candy Mods tab
+        item_tab = ItemsMP8Tab("marioParty8")
+        tab_widget.addTab(item_tab, "Candy Mods")
+        self.all_tabs.append(item_tab)
         
         # Board Specific tab
         board_specific_tab = BoardSpecificMp8Tab("marioParty8")
