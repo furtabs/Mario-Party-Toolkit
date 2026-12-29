@@ -5,5 +5,5 @@
 # License: MIT
 # ============================================
 
-versionString = "5.5.0"
+versionString = "5.6.0"
 

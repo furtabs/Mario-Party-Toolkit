@@ -10,7 +10,7 @@
 # Creates game-specific pages with modification tabs
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy, QTabBar
+from PyQt5.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy, QTabBar, QToolButton, QGraphicsOpacityEffect
 from PyQt5.QtCore import Qt, QEvent, QTimer
 from PyQt5.QtGui import QFont, QFontMetrics
 from qfluentwidgets import BodyLabel, isDarkTheme, themeColor
@@ -24,6 +24,11 @@ class GameTabBar(QTabBar):
     def __init__(self, parent=None):
         super().__init__(parent)
         self._applying_font = False
+        self._syncing_scroll = False
+        self._left_button = None
+        self._right_button = None
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAutoFillBackground(False)
         self.applyTabFont()
 
     def applyTabFont(self):
@@ -43,11 +48,150 @@ class GameTabBar(QTabBar):
         super().showEvent(event)
         self.applyTabFont()
         QTimer.singleShot(0, self.applyTabFont)
+        QTimer.singleShot(0, self.layoutScrollButtons)
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        self.layoutScrollButtons()
+
+    def scrollButtons(self):
+        left = self.findChild(QToolButton, "ScrollLeftButton")
+        right = self.findChild(QToolButton, "ScrollRightButton")
+        return left, right
+
+    def sideButtonStyle(self):
+        if isDarkTheme():
+            text = "rgba(255, 255, 255, 0.86)"
+            hover = "rgba(255, 255, 255, 0.10)"
+            disabled = "rgba(255, 255, 255, 0.28)"
+        else:
+            text = "rgba(0, 0, 0, 0.78)"
+            hover = "rgba(0, 0, 0, 0.08)"
+            disabled = "rgba(0, 0, 0, 0.28)"
+        return f"""
+            QToolButton {{
+                background: transparent;
+                color: {text};
+                border: none;
+                border-radius: 4px;
+            }}
+            QToolButton:hover {{
+                background: {hover};
+            }}
+            QToolButton:disabled {{
+                color: {disabled};
+                background: transparent;
+            }}
+        """
+
+    def ensureSideButtons(self):
+        host = self.parentWidget()
+        if host is None or self._left_button is not None:
+            return
+        self._left_button = QToolButton(host)
+        self._right_button = QToolButton(host)
+        self._left_button.setArrowType(Qt.LeftArrow)
+        self._right_button.setArrowType(Qt.RightArrow)
+        self._left_button.setAutoRaise(True)
+        self._right_button.setAutoRaise(True)
+        self._left_button.setAutoRepeat(True)
+        self._right_button.setAutoRepeat(True)
+        self._left_button.setFocusPolicy(Qt.NoFocus)
+        self._right_button.setFocusPolicy(Qt.NoFocus)
+        self._left_button.clicked.connect(self.scrollTabsLeft)
+        self._right_button.clicked.connect(self.scrollTabsRight)
+        self._left_button.hide()
+        self._right_button.hide()
+
+    def refreshSideButtonStyle(self):
+        style = self.sideButtonStyle()
+        if self._left_button is not None:
+            self._left_button.setStyleSheet(style)
+            self._right_button.setStyleSheet(style)
+
+    def hideNativeScrollButton(self, button):
+        if button is None:
+            return
+        effect = button.graphicsEffect()
+        if not isinstance(effect, QGraphicsOpacityEffect):
+            effect = QGraphicsOpacityEffect(button)
+            button.setGraphicsEffect(effect)
+        effect.setOpacity(0.0)
+        button.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+
+    def clickNativeScrollButton(self, button):
+        if button is None:
+            return
+        button.click()
+        QTimer.singleShot(0, self.layoutScrollButtons)
+
+    def scrollTabsLeft(self):
+        left, _right = self.scrollButtons()
+        self.clickNativeScrollButton(left)
+
+    def scrollTabsRight(self):
+        _left, right = self.scrollButtons()
+        self.clickNativeScrollButton(right)
+
+    def tabsOverflow(self, available_width):
+        total = 0
+        for index in range(self.count()):
+            total += self.tabSizeHint(index).width()
+        return total > available_width
+
+    def layoutScrollButtons(self):
+        if self._syncing_scroll:
+            return
+        host = self.parentWidget()
+        if host is None:
+            return
+        self.ensureSideButtons()
+        self.refreshSideButtonStyle()
+        self._syncing_scroll = True
+        try:
+            native_left, native_right = self.scrollButtons()
+            self.hideNativeScrollButton(native_left)
+            self.hideNativeScrollButton(native_right)
+
+            overflow = self.tabsOverflow(host.width())
+            self._left_button.setVisible(overflow)
+            self._right_button.setVisible(overflow)
+
+            gutter = 40
+            base_style = host.property("baseTabStyle")
+            if not isinstance(base_style, str):
+                base_style = host.styleSheet()
+            target_style = base_style
+            if overflow:
+                bar_width = max(0, host.width() - (gutter * 2))
+                target_style = (
+                    base_style
+                    + f"\nQTabWidget::tab-bar {{ left: {gutter}px; width: {bar_width}px; }}\n"
+                )
+            if host.styleSheet() != target_style:
+                host.setStyleSheet(target_style)
+
+            if not overflow:
+                return
+
+            bar_h = max(self.height(), 36)
+            button_w = 28
+            button_h = 28
+            button_y = self.y() + max(0, (bar_h - button_h) // 2)
+            self._left_button.setGeometry(2, button_y, button_w, button_h)
+            self._right_button.setGeometry(host.width() - button_w - 2, button_y, button_w, button_h)
+            self._left_button.setEnabled(native_left.isEnabled() if native_left is not None else False)
+            self._right_button.setEnabled(native_right.isEnabled() if native_right is not None else True)
+            self._left_button.raise_()
+            self._right_button.raise_()
+        finally:
+            self._syncing_scroll = False
 
     def changeEvent(self, event):
         super().changeEvent(event)
         if event.type() in (QEvent.FontChange, QEvent.StyleChange, QEvent.Polish):
             QTimer.singleShot(0, self.applyTabFont)
+            QTimer.singleShot(0, self.layoutScrollButtons)
 
     def tabSizeHint(self, index):
         hint = super().tabSizeHint(index)
@@ -195,22 +339,31 @@ class MarioPartyPages:
                 border-top-right-radius: 6px;
             }}
             QTabBar::scroller {{
-                width: 28px;
+                width: 64px;
             }}
             QTabBar QToolButton {{
                 background: {scroller_bg};
+                color: {text};
                 border: none;
                 border-radius: 4px;
-                margin: 4px 2px;
+                min-width: 28px;
+                max-width: 28px;
+                min-height: 28px;
+                margin: 8px 2px;
             }}
             QTabBar QToolButton:hover {{
                 background: {scroller_hover};
+            }}
+            QTabBar QToolButton:disabled {{
+                background: transparent;
             }}
         """
 
     def apply_tab_style(self, tab_widget):
         tab_bar = tab_widget.tabBar()
-        tab_widget.setStyleSheet(self.get_tab_stylesheet())
+        stylesheet = self.get_tab_stylesheet()
+        tab_widget.setProperty("baseTabStyle", stylesheet)
+        tab_widget.setStyleSheet(stylesheet)
         if hasattr(tab_bar, 'applyTabFont'):
             tab_bar.applyTabFont()
         tab_bar.setMovable(False)
@@ -219,6 +372,8 @@ class MarioPartyPages:
         tab_bar.setDrawBase(False)
         tab_bar.setElideMode(Qt.ElideNone)
         tab_bar.setFocusPolicy(Qt.NoFocus)
+        if hasattr(tab_bar, 'layoutScrollButtons'):
+            QTimer.singleShot(0, tab_bar.layoutScrollButtons)
 
     def create_mp1_tabs(self, tab_widget):
         """Create tabs for Mario Party 1"""
