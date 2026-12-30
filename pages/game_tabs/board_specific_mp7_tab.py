@@ -11,12 +11,13 @@
 
 from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLineEdit
 from PyQt5.QtCore import Qt
-from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, CardWidget, LineEdit
+from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, CardWidget, LineEdit, ScrollArea
 
 try:
     from events.marioParty7_boardSpecific import (
         spinxEvent_mp7, gliderEvent_mp7, chompEvent_mp7, 
-        redChompEvent_mp7, gliderCostEvent_mp7, windmillEvent_mp7
+        redChompEvent_mp7, gliderCostEvent_mp7, windmillEvent_mp7,
+        bowserTimeEvent_mp7
     )
 except ImportError:
     spinxEvent_mp7 = None
@@ -25,6 +26,7 @@ except ImportError:
     redChompEvent_mp7 = None
     gliderCostEvent_mp7 = None
     windmillEvent_mp7 = None
+    bowserTimeEvent_mp7 = None
 
 
 class BoardSpecificMp7Tab(QWidget):
@@ -36,7 +38,16 @@ class BoardSpecificMp7Tab(QWidget):
     def setup_ui(self):
         self.setObjectName(f"{self.game_id}BoardSpecificTab")
 
-        layout = QVBoxLayout()
+        outer_layout = QVBoxLayout(self)
+        outer_layout.setContentsMargins(0, 0, 0, 0)
+        outer_layout.setSpacing(0)
+
+        scroll_area = ScrollArea()
+        scroll_area.setWidgetResizable(True)
+        scroll_area.setStyleSheet("ScrollArea { background: transparent; border: none; }")
+
+        content = QWidget()
+        layout = QVBoxLayout(content)
         layout.setSpacing(8)
         layout.setContentsMargins(16, 12, 16, 12)
 
@@ -44,9 +55,38 @@ class BoardSpecificMp7Tab(QWidget):
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        desc = BodyLabel("Set board-specific values for Mario Party 7.")
+        desc = BodyLabel("Set board-specific values and game options for Mario Party 7.")
         desc.setAlignment(Qt.AlignCenter)
         layout.addWidget(desc)
+
+        # Game options
+        options_card = CardWidget()
+        options_layout = QVBoxLayout()
+        options_layout.setContentsMargins(20, 16, 20, 16)
+        options_layout.setSpacing(16)
+        options_card.setLayout(options_layout)
+
+        options_title = BodyLabel("Game Options")
+        options_title.setStyleSheet("font-size: 18px; font-weight: bold; color: palette(highlight);")
+        options_layout.addWidget(options_title)
+
+        bowser_row = QHBoxLayout()
+        bowser_row.setSpacing(12)
+
+        bowser_label = BodyLabel("Bowser Time Every X Turns:")
+        bowser_label.setStyleSheet("font-size: 14px; min-width: 200px;")
+        bowser_row.addWidget(bowser_label)
+
+        self.bowser_time_entry = LineEdit()
+        self.bowser_time_entry.setPlaceholderText("Enter turn interval")
+        bowser_row.addWidget(self.bowser_time_entry)
+
+        bowser_button = PushButton("Apply")
+        bowser_button.clicked.connect(self.apply_bowser_time)
+        bowser_row.addWidget(bowser_button)
+
+        options_layout.addLayout(bowser_row)
+        layout.addWidget(options_card)
 
         # Pyramid Park Features Card
         pyramid_card = CardWidget()
@@ -181,7 +221,8 @@ class BoardSpecificMp7Tab(QWidget):
         layout.addWidget(windmillville_card)
 
         layout.addStretch()
-        self.setLayout(layout)
+        scroll_area.setWidget(content)
+        outer_layout.addWidget(scroll_area)
 
     def apply_spinx(self):
         """Apply Spinx event modification"""
@@ -262,3 +303,15 @@ class BoardSpecificMp7Tab(QWidget):
             
             mock_entry = MockEntry(self.windmill_entry)
             windmillEvent_mp7(mock_entry)
+
+    def apply_bowser_time(self):
+        """Apply Bowser Time turn-interval modification"""
+        if bowserTimeEvent_mp7:
+            class MockEntry:
+                def __init__(self, line_edit):
+                    self.line_edit = line_edit
+                def get(self):
+                    return self.line_edit.text()
+
+            mock_entry = MockEntry(self.bowser_time_entry)
+            bowserTimeEvent_mp7(mock_entry)

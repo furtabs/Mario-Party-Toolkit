@@ -80,3 +80,22 @@ def windmillEvent_mp7(coin):
     pyperclip.copy(generatedCode)
     print("Generated codes copied to the clipboard.")
     createDialog("Success", "success", "Generated codes copied to clipboard.", None)
+
+def bowserTimeEvent_mp7(turns):
+    raw = turns.get().strip() if turns.get() else ""
+    if not raw:
+        createDialog("Error", "error", "Please fill out the box.", None)
+        return
+    try:
+        turn_count = int(raw)
+    except ValueError:
+        createDialog("Error", "error", "Enter a whole number of turns.", None)
+        return
+    if turn_count < 1 or turn_count > 255:
+        createDialog("Error", "error", "Enter a turn interval from 1 to 255.", None)
+        return
+    amount = hex(turn_count)[2:].zfill(2).upper()
+    generatedCode = getBowserTimeEveryTurns(amount, str(turn_count)).strip()
+    pyperclip.copy(generatedCode)
+    print("Generated codes copied to the clipboard.")
+    createDialog("Success", "success", "Generated codes copied to clipboard.", None)

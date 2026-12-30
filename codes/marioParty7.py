@@ -475,3 +475,12 @@ C24E198C 00000002
 60000000 00000000
 E2000001 80008000
 '''
+
+def getBowserTimeEveryTurns(amount, amountDec):
+    return f'''
+MP7 - Bowser Time Every {amountDec} Turns
+041520A0 2C1300{amount}
+04234A10 2C0000{amount}
+042F7D94 3E124925
+042355A0 C002BEF8
+'''
