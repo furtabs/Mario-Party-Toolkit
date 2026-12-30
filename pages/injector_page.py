@@ -86,35 +86,8 @@ class InjectionWorker(QThread):
         return str(path)
 
     def dolphin_tool(self):
-        """Find Dolphin's converter for RVZ images."""
-        suffix = ".exe" if sys.platform == "win32" else ""
-        bundled_names = ["DolphinTool", "dolphin-tool"] if sys.platform == "win32" else ["dolphin-tool", "DolphinTool"]
-        candidates = []
-        for name in bundled_names:
-            candidates.append(Path(fetchResource(f"dependencies/{self.platform_dir()}/{name}{suffix}")))
-            which = shutil.which(name)
-            if which:
-                candidates.append(Path(which))
-        if sys.platform == "darwin":
-            candidates.extend([
-                Path("/Applications/Dolphin.app/Contents/Helpers/dolphin-tool"),
-                Path.home() / "Applications/Dolphin.app/Contents/Helpers/dolphin-tool",
-            ])
-        elif sys.platform == "win32":
-            program_files = Path(os.environ.get("ProgramFiles", r"C:\Program Files"))
-            local_app = Path(os.environ.get("LOCALAPPDATA", ""))
-            candidates.extend([
-                program_files / "Dolphin" / "DolphinTool.exe",
-                program_files / "Dolphin-x64" / "DolphinTool.exe",
-                local_app / "Dolphin" / "DolphinTool.exe",
-            ])
-        for candidate in candidates:
-            if candidate and Path(candidate).is_file():
-                return str(candidate)
-        raise FileNotFoundError(
-            "RVZ injection needs Dolphin's dolphin-tool. Install Dolphin, "
-            "or place dolphin-tool in the toolkit dependencies folder."
-        )
+        """Resolve the bundled Dolphin converter for RVZ images."""
+        return self.tool("DolphinTool" if sys.platform == "win32" else "dolphin-tool")
 
     def convert_disc(self, source, destination, image_format, work):
         user_dir = work / "dolphin-user"
