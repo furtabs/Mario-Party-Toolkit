@@ -5,8 +5,8 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QFileDialog, QMessageBox
-from PyQt5.QtCore import Qt, QThread, pyqtSignal
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QFileDialog, QMessageBox
+from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from qfluentwidgets import SubtitleLabel, BodyLabel, LineEdit, PushButton, TextEdit, CardWidget, ScrollArea, MessageBox
 from functions import createDialog, fetchResource
 from utils.code_validation import code_targets, validate_code_target
@@ -85,6 +85,27 @@ class InjectionWorker(QThread):
             )
         return str(path)
 
+    def run_geckoloader(self, dol_path, codes_path, dol_dir, optimize=False):
+        """Inject codes. Some discs, including Mario Party 9, have no GX hook."""
+        dol_dir = Path(dol_dir)
+        dol_dir.mkdir(parents=True, exist_ok=True)
+        loader = self.tool("GeckoLoader")
+        last_error = "GeckoLoader did not produce a DOL"
+
+        for hook in ("GX", "VI", "PAD"):
+            output = dol_dir / "main.dol"
+            if output.exists():
+                output.unlink()
+            command = [loader, f"--hooktype={hook}"]
+            if optimize:
+                command.append("--optimize")
+            command.extend([str(dol_path), str(codes_path), "--dest=" + str(dol_dir)])
+            result = subprocess.run(command, capture_output=True, text=True)
+            if result.returncode == 0 and output.is_file():
+                return
+            last_error = (result.stderr or result.stdout or last_error).strip()
+        raise RuntimeError(last_error)
+
     def dolphin_tool(self):
         """Resolve the bundled Dolphin converter for RVZ images."""
         return self.tool("DolphinTool" if sys.platform == "win32" else "dolphin-tool")
@@ -133,7 +154,7 @@ class InjectionWorker(QThread):
         folder_path_raw = rom_dir / folder_name.name
         dol_dir = work / "tmpDOL"
 
-        subprocess.run([self.tool("GeckoLoader"), "--hooktype=GX", "--optimize", str(folder_path), str(codes_path), "--dest=" + str(dol_dir)], check=True)
+        self.run_geckoloader(folder_path, codes_path, dol_dir, optimize=True)
         
         folder_path.unlink()
         shutil.move(str(dol_dir / "main.dol"), str(folder_path))
@@ -168,7 +189,7 @@ class InjectionWorker(QThread):
         folder_path_raw = rom_dir / folder_name.name
         dol_dir = work / "tmpDOL"
         
-        subprocess.run([self.tool("GeckoLoader"), "--hooktype=GX", str(folder_path), str(codes_path), "--dest=" + str(dol_dir)], check=True)
+        self.run_geckoloader(folder_path, codes_path, dol_dir)
         
         folder_path.unlink()
         shutil.move(str(dol_dir / "main.dol"), str(folder_path))
@@ -201,7 +222,7 @@ class InjectionWorker(QThread):
         folder_path_raw = rom_dir / folder_name.name
         dol_dir = work / "tmpDOL"
 
-        subprocess.run([self.tool("GeckoLoader"), "--hooktype=GX", "--optimize", str(folder_path), str(codes_path), "--dest=" + str(dol_dir)], check=True)
+        self.run_geckoloader(folder_path, codes_path, dol_dir, optimize=True)
 
         folder_path.unlink()
         shutil.move(str(dol_dir / "main.dol"), str(folder_path))
@@ -228,12 +249,12 @@ class InjectorPage(QWidget):
         
         # Title
         title = SubtitleLabel("Code Injector")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main_layout.addWidget(title)
         
         # Description
         desc = BodyLabel("Inject generated codes into a Mario Party game.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         main_layout.addWidget(desc)
         
         # File selection card

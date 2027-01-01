@@ -5,9 +5,9 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, LineEdit, PushButton, ScrollArea, CardWidget
 
 from utils.resource_manager import ResourceManager
@@ -29,7 +29,7 @@ class ItemsMP8Tab(QWidget):
         """Set up the items MP8 tab UI"""
         self.setObjectName(f"{self.game_id}ItemsMP8Tab")
 
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setStyleSheet("QWidget#marioParty8ItemsMP8Tab { background: transparent; }")
 
         layout = QVBoxLayout()
@@ -37,18 +37,18 @@ class ItemsMP8Tab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         title = SubtitleLabel("Candy Mods")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         desc = BodyLabel("Set candy prices, shop odds, and drop odds. Leave a box blank to keep the original value.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc.setWordWrap(True)
         layout.addWidget(desc)
 
         scroll_area = ScrollArea()
         scroll_area.setWidgetResizable(True)
-        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         scroll_area.setStyleSheet("ScrollArea { background: transparent; border: none; }")
 
         container = QWidget()
@@ -185,20 +185,25 @@ class ItemsMP8Tab(QWidget):
             image_label = QLabel()
             pixmap = QPixmap(str(image_path))
             if not pixmap.isNull():
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return image_label
         except Exception:
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 

@@ -9,9 +9,9 @@
 # Items Tab Component for Mario Party Toolkit
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QApplication, QGroupBox
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QMessageBox, QApplication, QGroupBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, LineEdit, CheckBox, PushButton, InfoBar, InfoBarPosition, CardWidget, ScrollArea
 
 # Import items event functions for supported games
@@ -23,7 +23,7 @@ except ImportError:
 
 # Import image utilities
 from functions import fetchResource
-from PyQt5.QtGui import QIcon
+from PyQt6.QtGui import QIcon
 
 
 class ItemsTab(QWidget):
@@ -43,19 +43,19 @@ class ItemsTab(QWidget):
         
         # Title
         title = SubtitleLabel("Item Prices")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Description
         desc = BodyLabel("Set item prices.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
         
         # Check if this game supports item modifications
         if self.game_id not in ["marioParty2", "marioParty3"]:
             # Show unsupported message
             unsupported_label = BodyLabel("Item price modifications are not supported for this game.")
-            unsupported_label.setAlignment(Qt.AlignCenter)
+            unsupported_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             unsupported_label.setStyleSheet("font-size: 18px; margin: 32px 0; padding: 24px;")
             layout.addWidget(unsupported_label)
             layout.addStretch()
@@ -65,8 +65,8 @@ class ItemsTab(QWidget):
         # Create scroll area for the items
         scroll_area = ScrollArea()
         scroll_area.setWidgetResizable(True)
-        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         scroll_area.setStyleSheet("ScrollArea { background: transparent; border: none; }")
         
         # Container widget for scroll area content
@@ -259,7 +259,7 @@ class ItemsTab(QWidget):
             # Add item name
             name_label = BodyLabel(item_name)
             name_label.setStyleSheet("font-size: 11px; font-weight: 600; color: palette(highlight); text-align: center;")
-            name_label.setAlignment(Qt.AlignCenter)
+            name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             item_layout.addWidget(name_label)
             
             icons_layout.addLayout(item_layout)
@@ -350,15 +350,20 @@ class ItemsTab(QWidget):
             
             if not pixmap.isNull():
                 # Scale the image to the specified dimensions
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 # Fallback text if image fails to load
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             
             return image_label
@@ -367,7 +372,7 @@ class ItemsTab(QWidget):
             # Fallback if image creation fails
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 

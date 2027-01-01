@@ -9,8 +9,8 @@
 
 import random
 
-from PyQt5.QtCore import Qt
-from PyQt5.QtWidgets import QDialog, QHBoxLayout, QVBoxLayout, QMessageBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import QDialog, QHBoxLayout, QVBoxLayout, QMessageBox
 from qfluentwidgets import BodyLabel, LineEdit, PushButton, SubtitleLabel
 
 
@@ -79,11 +79,11 @@ def prompt_int_range(
     layout.setContentsMargins(20, 16, 20, 16)
 
     heading_label = SubtitleLabel(heading)
-    heading_label.setAlignment(Qt.AlignCenter)
+    heading_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
     layout.addWidget(heading_label)
 
     desc = BodyLabel(description)
-    desc.setAlignment(Qt.AlignCenter)
+    desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
     layout.addWidget(desc)
 
     fields = QHBoxLayout()

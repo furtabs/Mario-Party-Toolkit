@@ -9,9 +9,9 @@
 # Item Bag Tab Component for Mario Party 4
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, PushButton
 
 # Import resource manager for images
@@ -35,17 +35,17 @@ class ItemBagTab(QWidget):
 
         # Title
         title = SubtitleLabel("Item Bag")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         # Description
         desc = BodyLabel("Set item bag options.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
 
         # Placeholder content
         placeholder_layout = QVBoxLayout()
-        placeholder_layout.setAlignment(Qt.AlignCenter)
+        placeholder_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         placeholder_label = BodyLabel("Item Bag modifications coming soon...")
         placeholder_label.setStyleSheet("font-size: 16px; color: palette(mid);")
@@ -70,15 +70,20 @@ class ItemBagTab(QWidget):
 
             if not pixmap.isNull():
                 # Scale the image to the specified dimensions
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 # Fallback text if image fails to load
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
 
             return image_label
@@ -87,7 +92,7 @@ class ItemBagTab(QWidget):
             # Fallback if image creation fails
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 

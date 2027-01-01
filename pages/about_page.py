@@ -5,9 +5,9 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QGridLayout, QSizePolicy
-from PyQt5.QtCore import Qt, QUrl
-from PyQt5.QtGui import QDesktopServices
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QGridLayout, QSizePolicy
+from PyQt6.QtCore import Qt, QUrl
+from PyQt6.QtGui import QDesktopServices
 from qfluentwidgets import (
     SubtitleLabel, BodyLabel, TitleLabel, StrongBodyLabel,
     CardWidget, ScrollArea, TextEdit, PushButton, FluentIcon
@@ -25,13 +25,13 @@ class AboutPage(QWidget):
         """Set up the about page UI"""
         self.setObjectName("aboutPage")
 
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setStyleSheet("QWidget#aboutPage { background: transparent; }")
 
         main_scroll = ScrollArea(self)
         main_scroll.setWidgetResizable(True)
-        main_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        main_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        main_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        main_scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         main_scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
 
         container = QWidget()
@@ -57,24 +57,24 @@ class AboutPage(QWidget):
         page_layout.setContentsMargins(0, 0, 0, 0)
         page_layout.addWidget(main_scroll)
 
-        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
 
     def create_header_section(self, layout):
         """Create the header section with title and description"""
         header_layout = QVBoxLayout()
         header_layout.setSpacing(8)
-        header_layout.setAlignment(Qt.AlignCenter)
+        header_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         title = TitleLabel("Mario Party Toolkit", self)
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         header_layout.addWidget(title)
 
         version_label = StrongBodyLabel(f"Version {versionString}", self)
-        version_label.setAlignment(Qt.AlignCenter)
+        version_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         header_layout.addWidget(version_label)
 
         description = BodyLabel("Mario Party 1-9 and DS code generator.", self)
-        description.setAlignment(Qt.AlignCenter)
+        description.setAlignment(Qt.AlignmentFlag.AlignCenter)
         description.setWordWrap(True)
         header_layout.addWidget(description)
 
@@ -179,7 +179,7 @@ SOFTWARE."""
             card_layout.addWidget(contributor_label)
 
         card_layout.addWidget(StrongBodyLabel("Built with", card))
-        card_layout.addWidget(BodyLabel("PyQt5 and Python", card))
+        card_layout.addWidget(BodyLabel("PyQt6 and Python", card))
         card_layout.addStretch()
         return card
 
@@ -187,17 +187,17 @@ SOFTWARE."""
         """Create the footer section"""
         footer_layout = QVBoxLayout()
         footer_layout.setSpacing(12)
-        footer_layout.setAlignment(Qt.AlignCenter)
+        footer_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         github_button = PushButton("View on GitHub", self)
         github_button.setIcon(FluentIcon.GITHUB)
         github_button.clicked.connect(self.open_github_repo)
         github_button.setFixedWidth(200)
         github_button.setFixedHeight(40)
-        footer_layout.addWidget(github_button, alignment=Qt.AlignCenter)
+        footer_layout.addWidget(github_button, alignment=Qt.AlignmentFlag.AlignCenter)
 
         support_info = BodyLabel("Issues and support on GitHub.", self)
-        support_info.setAlignment(Qt.AlignCenter)
+        support_info.setAlignment(Qt.AlignmentFlag.AlignCenter)
         support_info.setWordWrap(True)
         footer_layout.addWidget(support_info)
 

@@ -9,8 +9,8 @@
 # Board Specific Tab Component for Mario Party 5
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout
+from PyQt6.QtCore import Qt
 from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, CardWidget
 
 try:
@@ -33,11 +33,11 @@ class BoardSpecificMp5Tab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         title = SubtitleLabel("Board Specific")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         desc = BodyLabel("Set the Undersea Dream seashell reward.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
 
         card = CardWidget()

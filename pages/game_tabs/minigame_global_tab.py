@@ -5,8 +5,8 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QComboBox, QMessageBox, QApplication, QGroupBox
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QComboBox, QMessageBox, QApplication, QGroupBox
+from PyQt6.QtCore import Qt
 from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, InfoBar, InfoBarPosition, FluentIcon
 
 # Import minigame replacement functions for all supported games
@@ -44,12 +44,12 @@ class MinigameTab(QWidget):
         
         # Title
         title = SubtitleLabel("Minigame Replacement")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Description
         desc = BodyLabel("Replace minigames with a chosen minigame.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
         
         # Minigame Replacement Card with acrylic effect

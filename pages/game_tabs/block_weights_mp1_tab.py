@@ -5,9 +5,9 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QLineEdit, QGroupBox
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QIcon, QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QLineEdit, QGroupBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon, QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, PushButton, LineEdit
 
 from functions import fetchResource
@@ -31,12 +31,12 @@ class BlockWeightsTab(QWidget):
         
         # Title with reduced margin
         title = SubtitleLabel("Dice Block Weights")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Description with reduced margin
         desc = BodyLabel("Set weights for each dice block.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
         
         # Dice Block Weights Card with acrylic effect

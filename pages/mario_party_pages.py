@@ -10,9 +10,9 @@
 # Creates game-specific pages with modification tabs
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy, QTabBar, QToolButton, QGraphicsOpacityEffect
-from PyQt5.QtCore import Qt, QEvent, QTimer
-from PyQt5.QtGui import QFont, QFontMetrics
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QTabWidget, QSizePolicy, QTabBar, QToolButton, QGraphicsOpacityEffect
+from PyQt6.QtCore import Qt, QEvent, QTimer
+from PyQt6.QtGui import QFont, QFontMetrics
 from qfluentwidgets import BodyLabel, isDarkTheme, themeColor
 
 
@@ -27,7 +27,7 @@ class GameTabBar(QTabBar):
         self._syncing_scroll = False
         self._left_button = None
         self._right_button = None
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setAutoFillBackground(False)
         self.applyTabFont()
 
@@ -35,11 +35,11 @@ class GameTabBar(QTabBar):
         if self._applying_font:
             return
         font = QFont(self.font())
-        if font.pixelSize() == self.TAB_FONT_PX and font.weight() == QFont.Medium:
+        if font.pixelSize() == self.TAB_FONT_PX and font.weight() == QFont.Weight.Medium:
             return
         self._applying_font = True
         font.setPixelSize(self.TAB_FONT_PX)
-        font.setWeight(QFont.Medium)
+        font.setWeight(QFont.Weight.Medium)
         self.setFont(font)
         self._applying_font = False
         self.updateGeometry()
@@ -90,14 +90,14 @@ class GameTabBar(QTabBar):
             return
         self._left_button = QToolButton(host)
         self._right_button = QToolButton(host)
-        self._left_button.setArrowType(Qt.LeftArrow)
-        self._right_button.setArrowType(Qt.RightArrow)
+        self._left_button.setArrowType(Qt.ArrowType.LeftArrow)
+        self._right_button.setArrowType(Qt.ArrowType.RightArrow)
         self._left_button.setAutoRaise(True)
         self._right_button.setAutoRaise(True)
         self._left_button.setAutoRepeat(True)
         self._right_button.setAutoRepeat(True)
-        self._left_button.setFocusPolicy(Qt.NoFocus)
-        self._right_button.setFocusPolicy(Qt.NoFocus)
+        self._left_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        self._right_button.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         self._left_button.clicked.connect(self.scrollTabsLeft)
         self._right_button.clicked.connect(self.scrollTabsRight)
         self._left_button.hide()
@@ -117,7 +117,7 @@ class GameTabBar(QTabBar):
             effect = QGraphicsOpacityEffect(button)
             button.setGraphicsEffect(effect)
         effect.setOpacity(0.0)
-        button.setAttribute(Qt.WA_TransparentForMouseEvents, True)
+        button.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
 
     def clickNativeScrollButton(self, button):
         if button is None:
@@ -189,7 +189,7 @@ class GameTabBar(QTabBar):
 
     def changeEvent(self, event):
         super().changeEvent(event)
-        if event.type() in (QEvent.FontChange, QEvent.StyleChange, QEvent.Polish):
+        if event.type() in (QEvent.Type.FontChange, QEvent.Type.StyleChange, QEvent.Type.Polish):
             QTimer.singleShot(0, self.applyTabFont)
             QTimer.singleShot(0, self.layoutScrollButtons)
 
@@ -197,7 +197,7 @@ class GameTabBar(QTabBar):
         hint = super().tabSizeHint(index)
         font = QFont(self.font())
         font.setPixelSize(self.TAB_FONT_PX)
-        font.setWeight(QFont.Medium)
+        font.setWeight(QFont.Weight.Medium)
         metrics = QFontMetrics(font)
         text_width = metrics.horizontalAdvance(self.tabText(index))
         hint.setWidth(max(hint.width(), text_width + 40))
@@ -257,12 +257,12 @@ class MarioPartyPages:
         layout.setSpacing(20)
         
         # Set size policy for the page to allow resizing
-        page.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        page.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         
         # Create tab widget with modern styling
         tab_widget = QTabWidget()
         tab_widget.setTabBar(GameTabBar(tab_widget))
-        tab_widget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        tab_widget.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         tab_widget.setDocumentMode(True)
         layout.addWidget(tab_widget)
         
@@ -273,7 +273,7 @@ class MarioPartyPages:
             # Default placeholder for games not yet implemented
             placeholder_tab = QWidget()
             placeholder_layout = QVBoxLayout(placeholder_tab)
-            placeholder_layout.setAlignment(Qt.AlignCenter)
+            placeholder_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
             placeholder_layout.addWidget(BodyLabel(f"{game_name} - Coming Soon", placeholder_tab))
             tab_widget.addTab(placeholder_tab, "Coming Soon")
 
@@ -370,8 +370,8 @@ class MarioPartyPages:
         tab_bar.setUsesScrollButtons(True)
         tab_bar.setExpanding(False)
         tab_bar.setDrawBase(False)
-        tab_bar.setElideMode(Qt.ElideNone)
-        tab_bar.setFocusPolicy(Qt.NoFocus)
+        tab_bar.setElideMode(Qt.TextElideMode.ElideNone)
+        tab_bar.setFocusPolicy(Qt.FocusPolicy.NoFocus)
         if hasattr(tab_bar, 'layoutScrollButtons'):
             QTimer.singleShot(0, tab_bar.layoutScrollButtons)
 

@@ -7,9 +7,9 @@
 
 import os
 import platform
-from PyQt5.QtWidgets import QMainWindow, QSizePolicy, QApplication
-from PyQt5.QtCore import Qt, QTimer, QSettings, QPoint
-from PyQt5.QtGui import QIcon, QKeySequence, QKeyEvent, QPalette, QColor
+from PyQt6.QtWidgets import QMainWindow, QSizePolicy, QApplication
+from PyQt6.QtCore import Qt, QTimer, QSettings, QPoint
+from PyQt6.QtGui import QIcon, QKeySequence, QKeyEvent, QPalette, QColor
 
 from qfluentwidgets import FluentWindow, setTheme, Theme
 
@@ -69,19 +69,19 @@ class MainWindow(FluentWindow):
         
         # Enable proper window dragging and resizing
         if platform.system() in ['Linux', 'Darwin']:  # Linux or macOS
-            self.setWindowFlags(Qt.Window)
+            self.setWindowFlags(Qt.WindowType.Window)
         else:  # Windows
-            self.setWindowFlags(Qt.Window | Qt.CustomizeWindowHint)
+            self.setWindowFlags(Qt.WindowType.Window | Qt.WindowType.CustomizeWindowHint)
         
         # Set size policy for proper scaling and resizing
-        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         
         # Ensure window is resizable (not fixed size)
         # Window is resizable by default, but we explicitly ensure it
         
         # Enable window dragging
-        self.setAttribute(Qt.WA_TranslucentBackground, False)
-        self.setAttribute(Qt.WA_NoSystemBackground, False)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, False)
+        self.setAttribute(Qt.WidgetAttribute.WA_NoSystemBackground, False)
         
         # Load corner lock preference
         settings = QSettings("Mario Party Toolkit", "Settings")
@@ -178,7 +178,7 @@ class MainWindow(FluentWindow):
         """Handle mouse press events for window dragging"""
         # Only handle dragging if clicking in the title bar area (top portion of window)
         # This allows normal window resizing from edges
-        if event.button() == Qt.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
             # Check if click is in the top portion (title bar area)
             # Title bar is typically around 30-40 pixels tall
             title_bar_height = 40
@@ -205,7 +205,7 @@ class MainWindow(FluentWindow):
 
     def mouseReleaseEvent(self, event):
         """Handle mouse release events for window dragging"""
-        if event.button() == Qt.LeftButton:
+        if event.button() == Qt.MouseButton.LeftButton:
             if self.oldPos:
                 self.oldPos = None
                 # Snap to corner on release if enabled
@@ -227,7 +227,7 @@ class MainWindow(FluentWindow):
     def keyPressEvent(self, event):
         """Handle keyboard shortcuts"""
         # Ctrl+L to toggle corner locking
-        if event.modifiers() == Qt.ControlModifier and event.key() == Qt.Key_L:
+        if event.modifiers() == Qt.KeyboardModifier.ControlModifier and event.key() == Qt.Key.Key_L:
             self.toggle_corner_lock()
         else:
             super().keyPressEvent(event)
@@ -303,7 +303,7 @@ class MainWindow(FluentWindow):
     def force_title_bar_styling(self, text_color):
         """Find and style only the title text, preserving all other styling"""
         try:
-            from PyQt5.QtWidgets import QLabel, QWidget
+            from PyQt6.QtWidgets import QLabel, QWidget
 
             def set_label_color(label):
                 color = QColor(text_color)

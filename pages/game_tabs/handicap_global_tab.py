@@ -5,9 +5,9 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QLineEdit, QMessageBox, QGroupBox
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QIcon, QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QSizePolicy, QLabel, QLineEdit, QMessageBox, QGroupBox
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QIcon, QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, PushButton, LineEdit
 
 from functions import fetchResource
@@ -45,12 +45,12 @@ class HandicapTab(QWidget):
         
         # Title with reduced margin
         title = SubtitleLabel("Star Handicaps")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Description with reduced margin
         desc = BodyLabel("Set each player's starting stars.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
         
         # Player Handicaps Card with acrylic effect
@@ -180,15 +180,20 @@ class HandicapTab(QWidget):
             
             if not pixmap.isNull():
                 # Scale the image to the specified dimensions
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 # Fallback text if image fails to load
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             
             return image_label
@@ -197,7 +202,7 @@ class HandicapTab(QWidget):
             # Fallback if image creation fails
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 

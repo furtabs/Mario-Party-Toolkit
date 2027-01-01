@@ -1,4 +1,4 @@
-PyQt5
+PyQt6
 PyQt-Fluent-Widgets[full]
 Pillow
 requests

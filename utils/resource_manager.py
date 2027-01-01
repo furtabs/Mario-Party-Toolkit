@@ -12,7 +12,7 @@
 
 import os
 import sys
-from PyQt5.QtGui import QIcon
+from PyQt6.QtGui import QIcon
 from qfluentwidgets import FluentIcon
 
 

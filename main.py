@@ -7,9 +7,9 @@
 
 import sys
 import os
-from PyQt5.QtWidgets import QApplication
-from PyQt5.QtGui import QIcon, QFontDatabase
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QApplication
+from PyQt6.QtGui import QIcon, QFontDatabase
+from PyQt6.QtCore import Qt
 from qfluentwidgets import FluentTranslator, setFontFamilies
 
 from components.mario_party_toolkit import MarioPartyToolkit
@@ -19,13 +19,9 @@ from version import versionString
 
 
 def main():
-    # Enable High DPI support for sharp rendering
-    QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
-    QApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
-    
     app = QApplication(sys.argv)
 
-    system_font = QFontDatabase.systemFont(QFontDatabase.GeneralFont)
+    system_font = QFontDatabase.systemFont(QFontDatabase.SystemFont.GeneralFont)
     setFontFamilies([system_font.family()])
     
     # Now calculate auto-scale based on display (after QApplication is created)
@@ -64,7 +60,7 @@ def main():
     window = MarioPartyToolkit()
     window.show()
     
-    sys.exit(app.exec_())
+    sys.exit(app.exec())
 
 
 if __name__ == '__main__':

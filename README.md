@@ -1,6 +1,6 @@
 # Mario Party Toolkit
 
-Mario Party Toolkit is a PyQt5 desktop application for generating gameplay-modification codes for Mario Party 1–9 and Mario Party DS.
+Mario Party Toolkit is a PyQt6 desktop application for generating gameplay-modification codes for Mario Party 1–9 and Mario Party DS.
 
 ## Features
 
@@ -87,7 +87,7 @@ python build.py
 
 ## macOS troubleshooting
 
-### `ModuleNotFoundError: PyQt5`
+### `ModuleNotFoundError: PyQt6`
 
 Install the requirements with the same virtual-environment Python used for the build:
 

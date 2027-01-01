@@ -19,7 +19,7 @@ from pathlib import Path
 def install_dependencies(project_root):
     """Install project dependencies if the build environment is incomplete"""
     try:
-        for module in ("PyInstaller", "PyQt5", "qfluentwidgets", "PIL", "requests", "darkdetect", "pyperclip"):
+        for module in ("PyInstaller", "PyQt6", "qfluentwidgets", "PIL", "requests", "darkdetect", "pyperclip"):
             __import__(module)
         print("Project dependencies already installed")
     except ImportError:

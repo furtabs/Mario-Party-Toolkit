@@ -9,8 +9,8 @@
 # Item Replacement Tab Component for Mario Party Toolkit
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, QMessageBox, QApplication, QGroupBox
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QComboBox, QMessageBox, QApplication, QGroupBox
+from PyQt6.QtCore import Qt
 from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, InfoBar, InfoBarPosition
 
 # Import item replacement event functions for supported games
@@ -39,18 +39,18 @@ class ItemReplaceTab(QWidget):
         
         # Title
         title = SubtitleLabel("Item Replacement")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Description
         desc = BodyLabel("Replace item spaces with a chosen item.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
         
         # Check if this game supports item replacement
         if self.game_id not in ["marioParty2", "marioParty3"]:
             unsupported_label = BodyLabel("Item replacement is not supported for this game.")
-            unsupported_label.setAlignment(Qt.AlignCenter)
+            unsupported_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             unsupported_label.setStyleSheet("font-size: 18px; margin: 32px 0; padding: 24px;")
             layout.addWidget(unsupported_label)
             layout.addStretch()
@@ -162,7 +162,7 @@ class ItemReplaceTab(QWidget):
         InfoBar.error(
             title="Error",
             content=message,
-            orient=Qt.Horizontal,
+            orient=Qt.Orientation.Horizontal,
             isClosable=True,
             position=InfoBarPosition.TOP,
             duration=3000,

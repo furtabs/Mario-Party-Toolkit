@@ -9,8 +9,8 @@
 # Board Specific Tab Component for Mario Party 8
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLineEdit
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLineEdit, QLabel
+from PyQt6.QtCore import Qt
 from qfluentwidgets import SubtitleLabel, BodyLabel, PushButton, CardWidget, LineEdit
 
 try:
@@ -33,11 +33,11 @@ class BoardSpecificMp8Tab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         title = SubtitleLabel("Board Specific")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         desc = BodyLabel("Set board-specific values for Mario Party 8.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
 
         # Koopa's Tycoon Town Features Card
@@ -87,36 +87,37 @@ class BoardSpecificMp8Tab(QWidget):
         """Create a QLabel with an image from the assets folder"""
         try:
             # Get the image path from resource manager
-            from utils.resource_manager import ResourceManager
             image_path = ResourceManager.get_resource_path(image_path)
-            
+
             # Create QLabel and set image
-            from PyQt5.QtWidgets import QLabel
-            from PyQt5.QtGui import QPixmap
             image_label = QLabel()
             pixmap = QPixmap(str(image_path))
-            
+
             if not pixmap.isNull():
                 # Scale the image to the specified dimensions
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 # Fallback text if image fails to load
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
-            
+
             return image_label
-            
+
         except Exception as e:
             # Fallback if image creation fails
-            from PyQt5.QtWidgets import QLabel
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 
@@ -142,5 +143,5 @@ class BoardSpecificMp8Tab(QWidget):
 
     def show_error(self, message):
         """Show error message to user"""
-        from PyQt5.QtWidgets import QMessageBox
+        from PyQt6.QtWidgets import QMessageBox
         QMessageBox.critical(self, "Error", message)

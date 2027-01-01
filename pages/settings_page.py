@@ -5,8 +5,8 @@
 # License: MIT
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QSizePolicy
-from PyQt5.QtCore import Qt, pyqtSignal, QSettings
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QSizePolicy
+from PyQt6.QtCore import Qt, pyqtSignal, QSettings
 from qfluentwidgets import SubtitleLabel, PushButton, setTheme, Theme, BodyLabel
 
 # Import dark mode detection
@@ -63,15 +63,15 @@ class SettingsPage(QWidget):
         """Set up the settings page UI"""
         self.setObjectName("settingsPage")
         layout = QVBoxLayout(self)
-        layout.setAlignment(Qt.AlignCenter)
+        layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.setContentsMargins(50, 50, 50, 50)
         layout.setSpacing(24)
         
         # Set size policy for the page to allow resizing
-        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         
         title = SubtitleLabel("Settings", self)
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
         
         # Theme toggle button
@@ -86,7 +86,7 @@ class SettingsPage(QWidget):
         current_scale_factor = ScaleManager.get_scale_factor()
         scale_info = BodyLabel(f"UI Scale: {int(current_scale_factor * 100)}% (Auto-fitted to display)", self)
         scale_info.setStyleSheet("color: gray;")
-        scale_info.setAlignment(Qt.AlignCenter)
+        scale_info.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(scale_info)
         
         # Add more settings options here in the future

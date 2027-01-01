@@ -9,8 +9,8 @@
 # Bonus Star Replacement Tab Component for Mario Party 2
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox, QGroupBox
-from PyQt5.QtCore import Qt
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QMessageBox, QGroupBox
+from PyQt6.QtCore import Qt
 from qfluentwidgets import SubtitleLabel, BodyLabel, ComboBox, PushButton, InfoBar, InfoBarPosition
 
 try:
@@ -34,11 +34,11 @@ class BonusStarTab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         title = SubtitleLabel("Bonus Star Replacement")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         desc = BodyLabel("Replace each bonus star with another bonus star.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
 
         # Bonus Star Replacement Card with acrylic effect
@@ -186,7 +186,7 @@ class BonusStarTab(QWidget):
         InfoBar.error(
             title="Error",
             content=message,
-            orient=Qt.Horizontal,
+            orient=Qt.Orientation.Horizontal,
             isClosable=True,
             position=InfoBarPosition.TOP,
             duration=3000,

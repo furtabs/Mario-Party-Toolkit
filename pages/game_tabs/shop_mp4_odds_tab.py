@@ -9,9 +9,9 @@
 # Shop Odds Tab Component for Mario Party 4
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QScrollArea, QFrame, QGroupBox, QPushButton, QMessageBox, QRadioButton, QButtonGroup
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QScrollArea, QFrame, QGroupBox, QPushButton, QMessageBox, QRadioButton, QButtonGroup, QSizePolicy
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, LineEdit, PushButton, CardWidget, ScrollArea
 
 # Import resource manager for images
@@ -41,7 +41,7 @@ class ShopOddsTab(QWidget):
         self.setObjectName(f"{self.game_id}ShopOddsTab")
         
         # Set transparent background
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setStyleSheet("QWidget#marioParty4ShopOddsTab { background: transparent; }")
 
         # Main layout
@@ -51,21 +51,21 @@ class ShopOddsTab(QWidget):
 
         # Title
         title = SubtitleLabel("Item Shop Odds")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.apply_label_theme(title, "")
         layout.addWidget(title)
 
         # Description
         desc = BodyLabel("Set shop odds for each game stage.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.apply_label_theme(desc, "")
         layout.addWidget(desc)
 
         # Create scroll area for the shop interface
         scroll_area = ScrollArea()
         scroll_area.setWidgetResizable(True)
-        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         scroll_area.setStyleSheet("QScrollArea { background: transparent; border: none; }")
 
         # Container widget for scroll area content
@@ -288,7 +288,7 @@ class ShopOddsTab(QWidget):
             for player_count in player_counts:
                 col_label = BodyLabel(f"{stage}\n{player_count}")
                 
-                col_label.setAlignment(Qt.AlignCenter)
+                col_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 header_layout.addWidget(col_label)
 
         header_layout.addStretch()
@@ -305,6 +305,7 @@ class ShopOddsTab(QWidget):
         """Create a single card for an item"""
         # Create individual card for each item
         item_card = CardWidget()
+        item_card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         item_card.setStyleSheet("CardWidget { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); }")
         item_card_layout = QVBoxLayout(item_card)
         item_card_layout.setContentsMargins(16, 12, 16, 12)
@@ -383,15 +384,20 @@ class ShopOddsTab(QWidget):
 
             if not pixmap.isNull():
                 # Scale the image to the specified dimensions
-                scaled_pixmap = pixmap.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                scaled_pixmap = pixmap.scaled(
+                    int(width),
+                    int(height),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
                 image_label.setPixmap(scaled_pixmap)
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             else:
                 # Fallback text if image fails to load
                 image_label.setText("?")
-                image_label.setFixedSize(width, height)
-                image_label.setAlignment(Qt.AlignCenter)
+                image_label.setFixedSize(int(width), int(height))
+                image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
                 image_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
 
             return image_label
@@ -400,7 +406,7 @@ class ShopOddsTab(QWidget):
             # Fallback if image creation fails
             fallback_label = QLabel("?")
             fallback_label.setFixedSize(width, height)
-            fallback_label.setAlignment(Qt.AlignCenter)
+            fallback_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
             fallback_label.setStyleSheet("border: 1px solid gray; background: lightgray;")
             return fallback_label
 

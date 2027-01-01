@@ -14,13 +14,13 @@ import threading
 import json
 import subprocess
 
-# PyQt5 imports for the new dialog function
+# PyQt6 imports for the new dialog function
 try:
-    from PyQt5.QtWidgets import QFileDialog, QMessageBox, QApplication
-    from PyQt5.QtCore import QTimer
-    PYQT5_AVAILABLE = True
+    from PyQt6.QtWidgets import QFileDialog, QMessageBox, QApplication
+    from PyQt6.QtCore import QTimer
+    PyQt6_AVAILABLE = True
 except ImportError:
-    PYQT5_AVAILABLE = False
+    PyQt6_AVAILABLE = False
 
 # QFluentWidgets imports for fluent design modals
 try:
@@ -117,7 +117,7 @@ def is_file_less_than_100mb(file_path):
     return file_size_mb < 100
 
 def _dialog_parent():
-    app = QApplication.instance() if PYQT5_AVAILABLE else None
+    app = QApplication.instance() if PyQt6_AVAILABLE else None
     if app is None:
         return None
     main_window = app.activeWindow()
@@ -175,7 +175,7 @@ def createDialog(windowTitle, warn, info, buttonTxt=None):
         info_bar.show()
         return
 
-    if PYQT5_AVAILABLE:
+    if PyQt6_AVAILABLE:
         if warn == "error":
             QMessageBox.critical(parent, windowTitle, info)
         else:

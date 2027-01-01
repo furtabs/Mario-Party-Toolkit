@@ -9,9 +9,9 @@
 # Capsule Mods Tab Component for Mario Party 5
 # ============================================
 
-from PyQt5.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea, QFrame, QRadioButton, QButtonGroup
-from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QLabel, QScrollArea, QFrame, QRadioButton, QButtonGroup
+from PyQt6.QtCore import Qt
+from PyQt6.QtGui import QPixmap
 from qfluentwidgets import SubtitleLabel, BodyLabel, LineEdit, PushButton, CardWidget, ScrollArea
 
 from utils.resource_manager import ResourceManager
@@ -36,7 +36,7 @@ class CapsuleModsMp5Tab(QWidget):
         self.setObjectName(f"{self.game_id}CapsuleModsTab")
         
         # Set transparent background
-        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self.setStyleSheet("QWidget#marioParty5CapsuleModsTab { background: transparent; }")
 
         layout = QVBoxLayout()
@@ -44,18 +44,18 @@ class CapsuleModsMp5Tab(QWidget):
         layout.setContentsMargins(16, 12, 16, 12)
 
         title = SubtitleLabel("Capsule Mods")
-        title.setAlignment(Qt.AlignCenter)
+        title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         desc = BodyLabel("Set capsule prices and distribution weights.")
-        desc.setAlignment(Qt.AlignCenter)
+        desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(desc)
 
         # Create scroll area for the capsule interface
         scroll_area = ScrollArea()
         scroll_area.setWidgetResizable(True)
-        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        scroll_area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll_area.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         scroll_area.setStyleSheet("ScrollArea { background: transparent; border: none; }")
 
         # Container widget for scroll area content
@@ -238,16 +238,16 @@ class CapsuleModsMp5Tab(QWidget):
             lbl = QLabel()
             pix = QPixmap(str(image_path))
             if not pix.isNull():
-                lbl.setPixmap(pix.scaled(width, height, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+                lbl.setPixmap(pix.scaled(width, height, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
             else:
                 lbl.setText("?")
             lbl.setFixedSize(width, height)
-            lbl.setAlignment(Qt.AlignCenter)
+            lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
             return lbl
         except Exception:
             fallback = QLabel("?")
             fallback.setFixedSize(width, height)
-            fallback.setAlignment(Qt.AlignCenter)
+            fallback.setAlignment(Qt.AlignmentFlag.AlignCenter)
             return fallback
 
     def randomize_weights(self):
