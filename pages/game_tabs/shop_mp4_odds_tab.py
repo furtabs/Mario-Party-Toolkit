@@ -450,36 +450,69 @@ class ShopOddsTab(QWidget):
             self.show_error(f"Error generating codes: {str(e)}")
 
     def collect_item_odds(self):
-        """Collect all item odds from the form"""
+        """Collect all item odds from the form."""
         odds = {}
 
-        # Get the appropriate item list based on game type
         if self.game_type == "mp4":
-            # MP4 items only
             item_list = [
-                "mini_mushroom", "mega_mushroom", "super_mini_mushroom", "super_mega_mushroom",
-                "mini_mega_hammer", "warp_pipe", "swap_card", "sparky_sticker",
-                "gaddlight", "chomp_call", "bowser_suit", "crystal_ball",
-                "magic_lamp", "item_bag", "bowser_phone", "double_dip",
-                "hidden_block_card", "barter_box", "plus_block", "minus_block",
-                "speed_block", "slow_block"
+                "mini_mushroom",
+                "mega_mushroom",
+                "super_mini_mushroom",
+                "super_mega_mushroom",
+                "mini_mega_hammer",
+                "warp_pipe",
+                "swap_card",
+                "sparky_sticker",
+                "gaddlight",
+                "chomp_call",
+                "bowser_suit",
+                "crystal_ball",
+                "magic_lamp",
+                "item_bag",
             ]
         else:
-            # MP4DX items (includes all MP4 items plus additional ones)
             item_list = [
-                "mini_mushroom", "mega_mushroom", "super_mini_mushroom", "super_mega_mushroom",
-                "mushroom", "golden_mushroom", "reverse_mushroom", "poison_mushroom",
-                "triple_poison_mushroom", "mini_mega_hammer", "warp_pipe", "swap_card",
-                "sparky_sticker", "gaddlight", "chomp_call", "bowser_suit",
-                "crystal_ball", "magic_lamp", "item_bag", "celluar_shopper",
-                "skeleton_key", "plunder_chest", "gaddbrush", "warp_block",
-                "fly_guy", "plus_block", "minus_block", "speed_block",
-                "slow_block", "bowser_phone", "double_dip", "hidden_block_card",
-                "barter_box", "super_warp_pipe", "chance_time_charm", "wacky_watch",
-                "mystery_sphere", "dueling_swords", "double_star_card"
+                "mini_mushroom",
+                "mega_mushroom",
+                "super_mini_mushroom",
+                "super_mega_mushroom",
+                "mushroom",
+                "golden_mushroom",
+                "reverse_mushroom",
+                "poison_mushroom",
+                "triple_poison_mushroom",
+                "mini_mega_hammer",
+                "warp_pipe",
+                "swap_card",
+                "sparky_sticker",
+                "gaddlight",
+                "chomp_call",
+                "bowser_suit",
+                "crystal_ball",
+                "magic_lamp",
+                "item_bag",
+                "celluar_shopper",
+                "skeleton_key",
+                "plunder_chest",
+                "gaddbrush",
+                "warp_block",
+                "fly_guy",
+                "plus_block",
+                "minus_block",
+                "speed_block",
+                "slow_block",
+                "bowser_phone",
+                "double_dip",
+                "hidden_block_card",
+                "barter_box",
+                "super_warp_pipe",
+                "chance_time_charm",
+                "wacky_watch",
+                "mystery_sphere",
+                "dueling_swords",
+                "double_star_card",
             ]
 
-        # Define camelCase parameter name mapping
         item_mapping = {
             "mini_mushroom": "miniMushroom",
             "mega_mushroom": "megaMushroom",
@@ -519,26 +552,41 @@ class ShopOddsTab(QWidget):
             "wacky_watch": "wackyWatch",
             "mystery_sphere": "mysterySphere",
             "dueling_swords": "duelingSwords",
-            "double_star_card": "doubleStarCard"
+            "double_star_card": "doubleStarCard",
+        }
+
+        ui_aliases = {
+            "super_mini_mushroom": "sup_mini_mushroom",
+            "super_mega_mushroom": "sup_mega_mushroom",
+            "triple_poison_mushroom": "tri._poison_mushroom",
+            "celluar_shopper": "cellular_shopper",
         }
 
         stages = ["early", "mid", "late"]
         player_counts = ["1", "2", "34"]
 
         for item_key in item_list:
-            if item_key in item_mapping:
-                camel_case_name = item_mapping[item_key]
-                for stage in stages:
-                    for player_count in player_counts:
-                        entry_name = f"{item_key}_{stage}_{player_count}_entry"
-                        if hasattr(self, entry_name):
-                            try:
-                                entry = getattr(self, entry_name)
-                                param_name = f"{camel_case_name}{stage.capitalize()}Odds{player_count}"
-                                odds[param_name] = entry.text()
-                            except RuntimeError:
-                                # Widget has been deleted, skip this entry
-                                continue
+            camel_case_name = item_mapping[item_key]
+            ui_key = ui_aliases.get(item_key, item_key)
+
+            for stage in stages:
+                for player_count in player_counts:
+                    entry_name = f"{ui_key}_{stage}_{player_count}_entry"
+                    entry = getattr(self, entry_name, None)
+
+                    if entry is None:
+                        continue
+
+                    try:
+                        value = entry.text().strip() or "0"
+                    except RuntimeError:
+                        continue
+
+                    param_name = (
+                        f"{camel_case_name}{stage.capitalize()}Odds{player_count}"
+                    )
+
+                    odds[param_name] = value
 
         return odds
 

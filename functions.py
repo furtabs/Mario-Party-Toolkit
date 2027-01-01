@@ -79,10 +79,9 @@ def is_file_greater_than_4gb(file_path):
     return file_size_gb > 4
 
 def get_capsule_value(capsule):
-        try:
-            return capsule.get()
-        except:
-            return 0
+    if hasattr(capsule, "get"):
+        return capsule.get()
+    return capsule
         
 def find_lowest_integer(*args):
     if not args:

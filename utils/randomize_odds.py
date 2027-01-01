@@ -150,7 +150,7 @@ def prompt_int_range(
 
     ok_btn.clicked.connect(on_accept)
 
-    if dialog.exec_() != QDialog.Accepted:
+    if dialog.exec() != QDialog.DialogCode.Accepted:
         return None
     return result["range"]
 
