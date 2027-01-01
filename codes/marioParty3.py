@@ -144,8 +144,8 @@ D10CE202 004D
 def getMinigameReplacement3(hexUno, hexDos, gameUno, gameDos):
     return f'''
 MP3 - Minigame Replacement: {gameUno} -> {gameDos}
-D00F93C9 00{hexUno}
-800F93C9 00{hexDos}	
+D00CD068 00{hexUno}
+800CD068 00{hexDos}	
 '''
 
 # Items with FF never show. this includes ALL rare items.
